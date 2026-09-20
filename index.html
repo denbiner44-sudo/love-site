@@ -1,930 +1,648 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NOVA TRADE</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>Единый реестр жителей села Шульговка</title>
 
-  <style>
+<style>
     * {
-      box-sizing: border-box;
+        box-sizing: border-box;
     }
 
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #07090d;
-      color: white;
+        margin: 0;
+        background: #d9d6cd;
+        color: #202020;
+        font-family: "Times New Roman", Georgia, serif;
     }
 
-    button {
-      cursor: pointer;
+    .page {
+        width: min(1180px, calc(100% - 30px));
+        margin: 25px auto;
+        background: #f7f2e3;
+        border: 1px solid #777;
+        box-shadow: 0 5px 25px rgba(0,0,0,.25);
+        padding: 28px 34px 35px;
+        position: relative;
     }
 
-    .hidden {
-      display: none !important;
+    .warning {
+        padding: 8px 12px;
+        background: #fff0b9;
+        border: 1px dashed #8a721e;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        margin-bottom: 20px;
     }
 
-    .login-page {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    .header {
+        display: grid;
+        grid-template-columns: 100px 1fr 100px;
+        align-items: center;
+        border-bottom: 3px double #222;
+        padding-bottom: 15px;
     }
 
-    .login-card {
-      width: 420px;
-      background: #0d1117;
-      border: 1px solid #222832;
-      border-radius: 18px;
-      padding: 40px;
-      text-align: center;
-      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    .coat {
+        width: 85px;
+        height: 85px;
+        border: 3px double #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 12px;
+        font-weight: bold;
+        transform: rotate(-3deg);
     }
 
-    .logo {
-      color: #f0b90b;
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: 1px;
+    h1 {
+        margin: 0;
+        text-align: center;
+        font-size: 28px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
     }
 
-    .login-card h1 {
-      margin-top: 30px;
-      margin-bottom: 10px;
+    .subtitle {
+        text-align: center;
+        font-size: 15px;
+        margin-top: 7px;
     }
 
-    .login-card p {
-      color: #8d98a5;
-      line-height: 1.6;
+    .doc-number {
+        text-align: center;
+        font-size: 12px;
+        font-family: Arial, sans-serif;
     }
 
-    .bonus {
-      color: #f0b90b;
-      font-weight: bold;
+    .registry-info {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin: 18px 0;
     }
 
-    .google-btn {
-      margin-top: 20px;
-      width: 100%;
-      padding: 15px;
-      border: none;
-      border-radius: 10px;
-      background: white;
-      color: #111;
-      font-size: 16px;
-      font-weight: bold;
+    .stat {
+        border: 1px solid #555;
+        padding: 10px;
+        background: rgba(255,255,255,.4);
     }
 
-    header {
-      height: 70px;
-      display: flex;
-      align-items: center;
-      padding: 0 25px;
-      border-bottom: 1px solid #202630;
-      gap: 35px;
+    .stat span {
+        display: block;
+        font-size: 11px;
+        text-transform: uppercase;
+        color: #555;
+        font-family: Arial, sans-serif;
     }
 
-    nav {
-      display: flex;
-      gap: 25px;
-      color: #9ba6b2;
+    .stat strong {
+        font-size: 22px;
     }
 
-    .header-right {
-      margin-left: auto;
-      display: flex;
-      align-items: center;
-      gap: 15px;
+    .official-box {
+        border: 2px solid #333;
+        padding: 13px 15px;
+        margin-bottom: 15px;
+        line-height: 1.5;
     }
 
-    .balance-small {
-      text-align: right;
+    .official-box b {
+        font-family: Arial, sans-serif;
     }
 
-    .balance-small span {
-      display: block;
-      color: #8d98a5;
-      font-size: 12px;
+    .controls {
+        display: flex;
+        gap: 8px;
+        margin: 15px 0;
+        font-family: Arial, sans-serif;
     }
 
-    .logout {
-      background: #1c222c;
-      color: white;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 8px;
-    }
-
-    .ticker {
-      padding: 20px 25px;
-      border-bottom: 1px solid #202630;
-      display: flex;
-      gap: 50px;
-      flex-wrap: wrap;
-    }
-
-    .ticker-item span {
-      display: block;
-      color: #8d98a5;
-      font-size: 12px;
-      margin-bottom: 5px;
-    }
-
-    .price {
-      font-size: 23px;
-      font-weight: bold;
-    }
-
-    .green {
-      color: #0ecb81;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      gap: 20px;
-      padding: 20px;
-    }
-
-    .card {
-      background: #0d1117;
-      border: 1px solid #202630;
-      border-radius: 14px;
-    }
-
-    .chart-card {
-      padding: 20px;
-      min-height: 520px;
-    }
-
-    .chart-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 25px;
-    }
-
-    .chart-top h2 {
-      margin: 0;
-    }
-
-    .time-buttons button {
-      background: #171c24;
-      color: #9ba6b2;
-      border: none;
-      border-radius: 6px;
-      padding: 7px 10px;
-      margin-left: 5px;
-    }
-
-    .trade-card {
-      padding: 20px;
-    }
-
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 25px;
-    }
-
-    .tabs button {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .buy-tab {
-      background: #0ecb81;
-    }
-
-    .sell-tab {
-      background: #f6465d;
-      color: white;
-    }
-
-    label {
-      display: block;
-      margin-top: 16px;
-      margin-bottom: 7px;
-      color: #8d98a5;
-      font-size: 13px;
+    input, select, button {
+        padding: 9px 10px;
+        border: 1px solid #555;
+        background: #fffdf5;
+        font-size: 14px;
     }
 
     input {
-      width: 100%;
-      padding: 13px;
-      border-radius: 8px;
-      border: 1px solid #2a323f;
-      background: #151a22;
-      color: white;
-      outline: none;
+        flex: 1;
     }
 
-    .trade-button {
-      margin-top: 20px;
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: bold;
+    button {
+        cursor: pointer;
+        font-weight: bold;
     }
 
-    .buy-button {
-      background: #0ecb81;
+    button:hover {
+        background: #eee6cc;
     }
 
-    .sell-button {
-      background: #f6465d;
-      color: white;
-    }
-
-    .wallet {
-      margin: 0 20px 20px;
-      padding: 25px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 30px;
-    }
-
-    .wallet h2 {
-      font-size: 32px;
-      margin: 7px 0;
-    }
-
-    .wallet p {
-      color: #8d98a5;
-      margin: 0;
-    }
-
-    .wallet-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .wallet-actions input {
-      width: 180px;
-    }
-
-    .wallet-actions button {
-      padding: 13px 18px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-
-    .deposit {
-      background: #f0b90b;
-    }
-
-    .withdraw {
-      background: #1d2430;
-      color: white;
-    }
-
-    .portfolio {
-      margin: 0 20px 30px;
-      padding: 25px;
-    }
-
-    .portfolio-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 13px 0;
-      border-bottom: 1px solid #202630;
-    }
-
-    .portfolio-row:last-child {
-      border-bottom: none;
-    }
-
-    canvas {
-      width: 100% !important;
-      height: 430px !important;
-    }
-
-    @media (max-width: 900px) {
-      nav {
-        display: none;
-      }
-
-      .layout {
-        grid-template-columns: 1fr;
-      }
-
-      .wallet {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .wallet-actions {
-        flex-wrap: wrap;
-      }
-
-      .wallet-actions input {
+    table {
         width: 100%;
-      }
+        border-collapse: collapse;
+        font-size: 14px;
     }
-  </style>
+
+    th {
+        background: #313131;
+        color: white;
+        font-family: Arial, sans-serif;
+        font-size: 12px;
+        padding: 9px 7px;
+        border: 1px solid #222;
+    }
+
+    td {
+        border: 1px solid #777;
+        padding: 8px 7px;
+        vertical-align: top;
+    }
+
+    tbody tr:nth-child(even) {
+        background: rgba(0,0,0,.035);
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 3px 6px;
+        border: 1px solid #777;
+        border-radius: 3px;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        white-space: nowrap;
+    }
+
+    .stamp-area {
+        margin-top: 25px;
+        min-height: 125px;
+        position: relative;
+        border-top: 1px solid #777;
+        padding-top: 15px;
+    }
+
+    .stamp {
+        position: absolute;
+        right: 40px;
+        top: 18px;
+        width: 115px;
+        height: 115px;
+        border: 4px double #793535;
+        border-radius: 50%;
+        color: #793535;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        font-weight: bold;
+        transform: rotate(-13deg);
+        opacity: .75;
+    }
+
+    .signature {
+        margin-top: 16px;
+        line-height: 2;
+    }
+
+    footer {
+        text-align: center;
+        border-top: 1px solid #aaa;
+        padding-top: 10px;
+        margin-top: 18px;
+        color: #666;
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+    }
+
+    @media (max-width: 750px) {
+        .page {
+            width: 100%;
+            margin: 0;
+            padding: 18px 10px;
+        }
+
+        .header {
+            grid-template-columns: 65px 1fr;
+        }
+
+        .doc-number {
+            display: none;
+        }
+
+        .coat {
+            width: 58px;
+            height: 58px;
+            font-size: 9px;
+        }
+
+        h1 {
+            font-size: 19px;
+        }
+
+        .registry-info {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .controls {
+            flex-direction: column;
+        }
+
+        table {
+            font-size: 11px;
+        }
+
+        th, td {
+            padding: 5px 3px;
+        }
+    }
+
+    @media print {
+        body {
+            background: white;
+        }
+
+        .page {
+            margin: 0;
+            width: 100%;
+            box-shadow: none;
+            border: 0;
+        }
+
+        .controls,
+        .warning {
+            display: none;
+        }
+    }
+</style>
 </head>
 
 <body>
 
-  <div id="loginPage" class="login-page">
-    <div class="login-card">
-      <div class="logo">NOVA TRADE</div>
+<main class="page">
 
-      <h1>Trading Platform</h1>
-
-      <p>
-        Войдите через Google и получите
-        <span class="bonus">20 USDT</span>
-        демо-бонуса.
-      </p>
-
-      <button class="google-btn" onclick="googleLogin()">
-        Войти через Google
-      </button>
+    <div class="warning">
+        ЮМОРИСТИЧЕСКИЙ ВЫМЫШЛЕННЫЙ ДОКУМЕНТ •
+        Все лица, должности и органы власти на этой странице вымышлены.
     </div>
-  </div>
 
-  <div id="platform" class="hidden">
-
-    <header>
-      <div class="logo">NOVA TRADE</div>
-
-      <nav>
-        <span>Торговля</span>
-        <span>Рынки</span>
-        <span>Кошелек</span>
-      </nav>
-
-      <div class="header-right">
-        <div class="balance-small">
-          <span>Баланс</span>
-          <strong id="headerBalance">20.00 USDT</strong>
-        </div>
-
-        <button class="logout" onclick="logout()">
-          Выйти
-        </button>
-      </div>
-    </header>
-
-    <section class="ticker">
-      <div class="ticker-item">
-        <span>Пара</span>
-        <strong>BTC / USDT</strong>
-      </div>
-
-      <div class="ticker-item">
-        <span>Цена</span>
-        <div class="price" id="btcPrice">$62,500</div>
-      </div>
-
-      <div class="ticker-item">
-        <span>24H</span>
-        <strong class="green">+2.41%</strong>
-      </div>
-
-      <div class="ticker-item">
-        <span>24H High</span>
-        <strong>$64,120</strong>
-      </div>
-
-      <div class="ticker-item">
-        <span>24H Low</span>
-        <strong>$60,890</strong>
-      </div>
-    </section>
-
-    <section class="layout">
-
-      <div class="card chart-card">
-
-        <div class="chart-top">
-          <h2>BTC / USDT</h2>
-
-          <div class="time-buttons">
-            <button>1M</button>
-            <button>5M</button>
-            <button>1H</button>
-            <button>1D</button>
-          </div>
-        </div>
-
-        <canvas id="priceChart"></canvas>
-
-      </div>
-
-      <aside class="card trade-card">
-
-        <div class="tabs">
-          <button class="buy-tab">Купить</button>
-          <button class="sell-tab">Продать</button>
+    <header class="header">
+        <div class="coat">
+            СЕЛО<br>
+            ШУЛЬГОВКА<br>
+            ★ 1837 ★
         </div>
 
         <div>
-          Доступно:
-          <strong id="availableBalance">
-            20.00 USDT
-          </strong>
+            <h1>Единый реестр населения</h1>
+            <div class="subtitle">
+                село Шульговка • Шульговский сельский округ
+            </div>
         </div>
 
-        <label>Сумма USDT</label>
+        <div class="doc-number">
+            Форма № ШГ-3000<br>
+            Экз. № 1<br>
+            2026 г.
+        </div>
+    </header>
 
+    <section class="registry-info">
+        <div class="stat">
+            <span>Население</span>
+            <strong>3 000</strong>
+        </div>
+
+        <div class="stat">
+            <span>Работают</span>
+            <strong>1 147</strong>
+        </div>
+
+        <div class="stat">
+            <span>Пенсионеры</span>
+            <strong>682</strong>
+        </div>
+
+        <div class="stat">
+            <span>Неясно чем заняты</span>
+            <strong>391</strong>
+        </div>
+    </section>
+
+    <section class="official-box">
+        <b>Орган регистрации:</b>
+        Государственно-сельское управление статистического наблюдения,
+        учёта сараев, погребов и прочих обстоятельств Шульговского округа.
+
+        <br>
+
+        <b>Председатель села:</b>
+        Пантелеймон Харлампиевич Шкарпеткодавенко.
+
+        <br>
+
+        <b>Секретарь:</b>
+        Зинаида Кукурузовна Макогонович-Перепичка.
+
+        <br>
+
+        <b>Основание:</b>
+        ежегодная всеобщая перепись жителей, временно проживающих,
+        постоянно сидящих возле магазина и граждан, местонахождение
+        которых известно приблизительно.
+    </section>
+
+    <div class="controls">
         <input
-          id="tradeAmount"
-          type="number"
-          placeholder="0.00"
-        />
-
-        <button
-          class="trade-button buy-button"
-          onclick="buyBTC()"
+            id="search"
+            type="text"
+            placeholder="Поиск по фамилии, работе или примечанию..."
         >
-          Купить BTC
-        </button>
 
-        <button
-          class="trade-button sell-button"
-          onclick="sellBTC()"
-        >
-          Продать BTC
-        </button>
+        <select id="filter">
+            <option value="">Все категории</option>
+            <option value="Власть">Власть</option>
+            <option value="Работает">Работает</option>
+            <option value="Пенсионер">Пенсионер</option>
+            <option value="Безработный">Безработный</option>
+            <option value="Алкоголик">Алкоголик</option>
+            <option value="Наркоман">Наркоман</option>
+            <option value="Неизвестно">Неизвестно</option>
+        </select>
 
-      </aside>
+        <button onclick="window.print()">Печать</button>
+    </div>
+
+    <table id="registry">
+        <thead>
+            <tr>
+                <th>№</th>
+                <th>Ф.И.О.</th>
+                <th>Возраст</th>
+                <th>Статус</th>
+                <th>Род занятий / должность</th>
+                <th>Примечание переписчика</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr>
+                <td>0001</td>
+                <td>Шкарпеткодавенко Пантелеймон Харлампиевич</td>
+                <td>58</td>
+                <td><span class="badge">Власть</span></td>
+                <td>Председатель села</td>
+                <td>Утверждает всё, включая погоду по четвергам.</td>
+            </tr>
+
+            <tr>
+                <td>0002</td>
+                <td>Макогонович-Перепичка Зинаида Кукурузовна</td>
+                <td>49</td>
+                <td><span class="badge">Власть</span></td>
+                <td>Секретарь сельсовета</td>
+                <td>Знает, кто, где, когда и зачем.</td>
+            </tr>
+
+            <tr>
+                <td>0003</td>
+                <td>Борщеборщенко Агафон Прокофьевич</td>
+                <td>61</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Директор ДК «Рассвет сарая»</td>
+                <td>Организует дискотеки для пяти человек и баяна.</td>
+            </tr>
+
+            <tr>
+                <td>0004</td>
+                <td>Салотрусенко Григорий Варфоломеевич</td>
+                <td>44</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Тракторист</td>
+                <td>Трактор заводится только после переговоров.</td>
+            </tr>
+
+            <tr>
+                <td>0005</td>
+                <td>Кабачкопузенко Валерий Феофанович</td>
+                <td>37</td>
+                <td><span class="badge">Безработный</span></td>
+                <td>Временно нигде</td>
+                <td>Каждый понедельник собирается устроиться на работу.</td>
+            </tr>
+
+            <tr>
+                <td>0006</td>
+                <td>Самогонопийчук Аркадий Мефодьевич</td>
+                <td>53</td>
+                <td><span class="badge">Алкоголик</span></td>
+                <td>Неофициальный дегустатор</td>
+                <td>Уверяет, что занимается контролем качества.</td>
+            </tr>
+
+            <tr>
+                <td>0007</td>
+                <td>Рюмкодерженко Филипп Савельевич</td>
+                <td>48</td>
+                <td><span class="badge">Алкоголик</span></td>
+                <td>Сторож бывшего склада</td>
+                <td>Склад снесли в 2014 году, но дежурство продолжается.</td>
+            </tr>
+
+            <tr>
+                <td>0008</td>
+                <td>Шиферогрыз Михаил Евлампиевич</td>
+                <td>29</td>
+                <td><span class="badge">Неизвестно</span></td>
+                <td>Род деятельности не установлен</td>
+                <td>Днём спит. Ночью что-то переносит между гаражами.</td>
+            </tr>
+
+            <tr>
+                <td>0009</td>
+                <td>Пылесосенко Евстафий Геннадьевич</td>
+                <td>34</td>
+                <td><span class="badge">Наркоман</span></td>
+                <td>Без постоянной работы</td>
+                <td>Трижды объяснял переписчику теорию межгалактических маршруток.</td>
+            </tr>
+
+            <tr>
+                <td>0010</td>
+                <td>Кастрюлеголовко Антон Петрович</td>
+                <td>42</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Электрик</td>
+                <td>Свет после ремонта появляется не в том доме, но появляется.</td>
+            </tr>
+
+            <tr>
+                <td>0011</td>
+                <td>Кукурузохрустенко Никанор Ильич</td>
+                <td>72</td>
+                <td><span class="badge">Пенсионер</span></td>
+                <td>Пенсионер</td>
+                <td>Ежедневно контролирует движение транспорта из окна.</td>
+            </tr>
+
+            <tr>
+                <td>0012</td>
+                <td>Гаражносиденко Степан Архипович</td>
+                <td>66</td>
+                <td><span class="badge">Пенсионер</span></td>
+                <td>Пенсионер, бывший механик</td>
+                <td>С 2009 года ремонтирует один и тот же мопед.</td>
+            </tr>
+
+            <tr>
+                <td>0013</td>
+                <td>Лопатокрутенко Виссарион Маркович</td>
+                <td>39</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Работник коммунальной бригады</td>
+                <td>Специалист по наблюдению за ямами.</td>
+            </tr>
+
+            <tr>
+                <td>0014</td>
+                <td>Погребняк-Закусайло Касьян Емельянович</td>
+                <td>57</td>
+                <td><span class="badge">Алкоголик</span></td>
+                <td>Самозанятый</td>
+                <td>На вопрос о профессии ответил: «по хозяйству».</td>
+            </tr>
+
+            <tr>
+                <td>0015</td>
+                <td>Чебурековский Ростислав Бонифатьевич</td>
+                <td>31</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Продавец магазина «Продукты 24/7 кроме обеда»</td>
+                <td>Иногда выдаёт сдачу семечками.</td>
+            </tr>
+
+            <tr>
+                <td>0016</td>
+                <td>Табуретченко Фома Фомич</td>
+                <td>46</td>
+                <td><span class="badge">Безработный</span></td>
+                <td>Частный специалист широкого профиля</td>
+                <td>Берётся за любую работу. Заканчивает примерно треть.</td>
+            </tr>
+
+            <tr>
+                <td>0017</td>
+                <td>Бидонов Василий Авдеевич</td>
+                <td>55</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Водитель автобуса № 0</td>
+                <td>Маршрут: магазин — кладбище — магазин.</td>
+            </tr>
+
+            <tr>
+                <td>0018</td>
+                <td>Шпротодушенко Савелий Иннокентьевич</td>
+                <td>27</td>
+                <td><span class="badge">Наркоман</span></td>
+                <td>Не работает</td>
+                <td>Сообщил, что числится министром тумана. Документы не предъявил.</td>
+            </tr>
+
+            <tr>
+                <td>0019</td>
+                <td>Мопедович Владлен Ефимович</td>
+                <td>43</td>
+                <td><span class="badge">Работает</span></td>
+                <td>Мастер СТО «Ну попробуем»</td>
+                <td>Починил автомобиль председателя с третьего автомобиля.</td>
+            </tr>
+
+            <tr>
+                <td>0020</td>
+                <td>Перегаров Николай Акакиевич</td>
+                <td>59</td>
+                <td><span class="badge">Алкоголик</span></td>
+                <td>Безработный</td>
+                <td>Постоянно проживает возле магазина. Адрес регистрации имеется.</td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <section class="stamp-area">
+
+        <div class="signature">
+            Перепись составил:
+            <b>старший инспектор сельских обстоятельств
+            Авксентий Огурцович Кривосапоженко</b>
+            __________________
+            <br>
+
+            Председатель:
+            <b>П. Х. Шкарпеткодавенко</b>
+            __________________
+
+            <br>
+
+            Дата формирования реестра:
+            <span id="date"></span>
+        </div>
+
+        <div class="stamp">
+            ШУЛЬГОВСКОЕ<br>
+            УПРАВЛЕНИЕ<br>
+            УЧЁТА ЛЮДЕЙ<br>
+            И ПРОЧЕГО<br>
+            ★ ПЕЧАТЬ ★
+        </div>
 
     </section>
 
-    <section class="card wallet">
+    <footer>
+        Реестр № ШГ/НАС-3000 • Всего зарегистрировано: 3 000 человек •
+        На странице отображается сокращённая контрольная выборка.
+        <br>
+        Документ является художественной пародией и не имеет юридической силы.
+    </footer>
 
-      <div>
-        <span>Общий баланс</span>
-
-        <h2 id="mainBalance">
-          20.00 USDT
-        </h2>
-
-        <p>Demo wallet</p>
-      </div>
-
-      <div class="wallet-actions">
-
-        <input
-          id="walletAmount"
-          type="number"
-          placeholder="Сумма USDT"
-        />
-
-        <button
-          class="deposit"
-          onclick="deposit()"
-        >
-          Пополнить
-        </button>
-
-        <button
-          class="withdraw"
-          onclick="withdraw()"
-        >
-          Вывести
-        </button>
-
-      </div>
-
-    </section>
-
-    <section class="card portfolio">
-
-      <h2>Портфель</h2>
-
-      <div class="portfolio-row">
-        <span>USDT</span>
-        <strong id="usdtPortfolio">
-          20.00
-        </strong>
-      </div>
-
-      <div class="portfolio-row">
-        <span>BTC</span>
-        <strong id="btcPortfolio">
-          0.00000000
-        </strong>
-      </div>
-
-    </section>
-
-  </div>
+</main>
 
 <script>
+    const searchInput = document.getElementById("search");
+    const filterSelect = document.getElementById("filter");
+    const rows = document.querySelectorAll("#registry tbody tr");
 
-let balance = Number(localStorage.getItem("balance"));
+    function filterRegistry() {
+        const search = searchInput.value.toLowerCase().trim();
+        const category = filterSelect.value.toLowerCase();
 
-if (!balance && balance !== 0) {
-  balance = 20;
-}
+        rows.forEach(row => {
+            const text = row.innerText.toLowerCase();
 
-let btcBalance =
-  Number(localStorage.getItem("btcBalance")) || 0;
+            const matchesSearch =
+                search === "" || text.includes(search);
 
-let btcPrice = 62500;
+            const matchesCategory =
+                category === "" || text.includes(category);
 
-let loggedIn =
-  localStorage.getItem("loggedIn") === "true";
-
-
-function googleLogin() {
-
-  localStorage.setItem(
-    "loggedIn",
-    "true"
-  );
-
-  if (
-    localStorage.getItem("registered") !== "true"
-  ) {
-
-    balance = 20;
-
-    localStorage.setItem(
-      "balance",
-      balance
-    );
-
-    localStorage.setItem(
-      "registered",
-      "true"
-    );
-
-    alert(
-      "Добро пожаловать! Начислен бонус 20 USDT."
-    );
-
-  }
-
-  showPlatform();
-
-}
-
-
-function logout() {
-
-  localStorage.setItem(
-    "loggedIn",
-    "false"
-  );
-
-  location.reload();
-
-}
-
-
-function showPlatform() {
-
-  document
-    .getElementById("loginPage")
-    .classList.add("hidden");
-
-  document
-    .getElementById("platform")
-    .classList.remove("hidden");
-
-  updateUI();
-
-}
-
-
-function updateUI() {
-
-  document.getElementById(
-    "headerBalance"
-  ).innerText =
-    balance.toFixed(2) + " USDT";
-
-  document.getElementById(
-    "availableBalance"
-  ).innerText =
-    balance.toFixed(2) + " USDT";
-
-  document.getElementById(
-    "mainBalance"
-  ).innerText =
-    balance.toFixed(2) + " USDT";
-
-  document.getElementById(
-    "usdtPortfolio"
-  ).innerText =
-    balance.toFixed(2);
-
-  document.getElementById(
-    "btcPortfolio"
-  ).innerText =
-    btcBalance.toFixed(8);
-
-  localStorage.setItem(
-    "balance",
-    balance
-  );
-
-  localStorage.setItem(
-    "btcBalance",
-    btcBalance
-  );
-
-}
-
-
-function deposit() {
-
-  const input =
-    document.getElementById("walletAmount");
-
-  const amount = Number(input.value);
-
-  if (amount <= 0) {
-
-    alert("Введите корректную сумму");
-
-    return;
-
-  }
-
-  balance += amount;
-
-  input.value = "";
-
-  updateUI();
-
-  alert(
-    "Демо-пополнение успешно: +" +
-    amount +
-    " USDT"
-  );
-
-}
-
-
-function withdraw() {
-
-  const input =
-    document.getElementById("walletAmount");
-
-  const amount = Number(input.value);
-
-  if (amount <= 0) {
-
-    alert("Введите корректную сумму");
-
-    return;
-
-  }
-
-  if (amount > balance) {
-
-    alert("Недостаточно USDT");
-
-    return;
-
-  }
-
-  balance -= amount;
-
-  input.value = "";
-
-  updateUI();
-
-  alert(
-    "Демо-вывод успешно создан: " +
-    amount +
-    " USDT"
-  );
-
-}
-
-
-function buyBTC() {
-
-  const input =
-    document.getElementById("tradeAmount");
-
-  const amount = Number(input.value);
-
-  if (amount <= 0) {
-
-    alert("Введите сумму");
-
-    return;
-
-  }
-
-  if (amount > balance) {
-
-    alert("Недостаточно USDT");
-
-    return;
-
-  }
-
-  const btc =
-    amount / btcPrice;
-
-  balance -= amount;
-
-  btcBalance += btc;
-
-  input.value = "";
-
-  updateUI();
-
-  alert(
-    "Куплено " +
-    btc.toFixed(8) +
-    " BTC"
-  );
-
-}
-
-
-function sellBTC() {
-
-  const input =
-    document.getElementById("tradeAmount");
-
-  const amountUSDT =
-    Number(input.value);
-
-  if (amountUSDT <= 0) {
-
-    alert("Введите сумму в USDT");
-
-    return;
-
-  }
-
-  const btcToSell =
-    amountUSDT / btcPrice;
-
-  if (btcToSell > btcBalance) {
-
-    alert("Недостаточно BTC");
-
-    return;
-
-  }
-
-  btcBalance -= btcToSell;
-
-  balance += amountUSDT;
-
-  input.value = "";
-
-  updateUI();
-
-  alert(
-    "Продано " +
-    btcToSell.toFixed(8) +
-    " BTC"
-  );
-
-}
-
-
-const ctx =
-  document
-    .getElementById("priceChart")
-    .getContext("2d");
-
-const prices = [
-  61200,
-  61500,
-  61350,
-  61900,
-  62200,
-  61800,
-  62400,
-  62700,
-  62300,
-  62900,
-  63200,
-  62800,
-  63500,
-  63100,
-  63800,
-  63400,
-  63000,
-  62500
-];
-
-const labels =
-  prices.map(
-    (_, index) => index + 1
-  );
-
-new Chart(ctx, {
-
-  type: "line",
-
-  data: {
-
-    labels: labels,
-
-    datasets: [{
-
-      label: "BTC / USDT",
-
-      data: prices,
-
-      borderColor: "#f0b90b",
-
-      backgroundColor:
-        "rgba(240,185,11,0.08)",
-
-      borderWidth: 2,
-
-      tension: 0.25,
-
-      fill: true,
-
-      pointRadius: 0
-
-    }]
-
-  },
-
-  options: {
-
-    responsive: true,
-
-    maintainAspectRatio: false,
-
-    interaction: {
-      intersect: false,
-      mode: "index"
-    },
-
-    plugins: {
-
-      legend: {
-        display: false
-      }
-
-    },
-
-    scales: {
-
-      x: {
-
-        grid: {
-          color: "#171d26"
-        },
-
-        ticks: {
-          color: "#7f8995"
-        }
-
-      },
-
-      y: {
-
-        position: "right",
-
-        grid: {
-          color: "#171d26"
-        },
-
-        ticks: {
-
-          color: "#7f8995",
-
-          callback: function(value) {
-            return "$" + value;
-          }
-
-        }
-
-      }
-
+            row.style.display =
+                matchesSearch && matchesCategory ? "" : "none";
+        });
     }
 
-  }
+    searchInput.addEventListener("input", filterRegistry);
+    filterSelect.addEventListener("change", filterRegistry);
 
-});
-
-
-if (loggedIn) {
-  showPlatform();
-}
-
+    document.getElementById("date").textContent =
+        new Date().toLocaleDateString("ru-RU");
 </script>
 
 </body>
-</html>
+                        </html>
