@@ -3,21 +3,20 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1,user-scalable=no">
-<title>Маленькое расследование ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Маленькое расследование любви ❤️</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- min-height:100vh;
+ margin:0;min-height:100vh;
  font-family:'Trebuchet MS',Arial,sans-serif;
  background:linear-gradient(135deg,#ffe0ed,#e9d9ff,#ffd9ed);
- color:#583b62;
- overflow-x:hidden;
+ color:#583b62;overflow-x:hidden;
 }
+button{font:inherit;cursor:pointer}
 .heart{
  position:fixed;bottom:-30px;
- animation:fly 7s linear infinite;
+ animation:fly 7s linear forwards;
  pointer-events:none;z-index:0;
 }
 @keyframes fly{
@@ -26,27 +25,25 @@ body{
 .container{
  position:relative;z-index:1;
  width:92%;max-width:480px;
- margin:35px auto;padding:25px 20px;
- background:#ffffffd9;
- border:2px solid white;
+ margin:30px auto;padding:25px 20px;
+ background:#ffffffdf;border:2px solid white;
  border-radius:28px;
  box-shadow:0 15px 50px #a46d9c33;
  text-align:center;
 }
 .screen{display:none}
-.screen.active{display:block;animation:appear .45s}
+.screen.active{display:block;animation:appear .4s}
 @keyframes appear{
  from{opacity:0;transform:translateY(15px)}
  to{opacity:1;transform:translateY(0)}
 }
-.illustration{font-size:85px;margin:12px}
+.illustration{font-size:78px;margin:12px}
 h1{font-size:29px;color:#d45c9a}
-h2{color:#c45191;font-size:24px}
+h2{color:#c45191;font-size:23px}
 p{line-height:1.6}
 button{
  border:0;border-radius:16px;
- padding:15px;font-size:16px;
- font-weight:bold;cursor:pointer;
+ padding:15px;font-size:16px;font-weight:bold;
  transition:transform .2s;
 }
 button:active{transform:scale(.96)}
@@ -60,11 +57,10 @@ button:active{transform:scale(.96)}
  background:#fff0f7;color:#804e77;
  border:2px solid #f4d0e7;
 }
-.option:hover{background:#ffdeee;border-color:#dc8cba}
+.option:hover{background:#ffdeee}
 .progress{
  height:9px;background:#f3d9eb;
- border-radius:20px;margin:20px 0;
- overflow:hidden;
+ border-radius:20px;margin:20px 0;overflow:hidden;
 }
 .bar{
  height:100%;width:0;
@@ -72,9 +68,15 @@ button:active{transform:scale(.96)}
  transition:.4s;
 }
 .step{font-size:13px;color:#ad83aa}
+.note{font-size:13px;color:#a27c9e}
+input{
+ width:100%;padding:14px;
+ border:2px solid #edc6df;border-radius:14px;
+ font-size:16px;outline:none;color:#684c69;
+}
 #finalArea{
- position:relative;height:190px;
- margin-top:20px;
+ position:relative;height:190px;margin-top:20px;
+ overflow:hidden;
 }
 #yes,#no{
  position:absolute;width:125px;
@@ -88,15 +90,26 @@ button:active{transform:scale(.96)}
 #no{
  left:calc(50% + 10px);
  background:#77758b;color:white;
+ z-index:5;
 }
-.note{font-size:13px;color:#a27c9e}
-input{
- width:100%;padding:14px;
- border:2px solid #edc6df;
- border-radius:14px;font-size:16px;
- outline:none;color:#684c69;
+#popup{
+ display:none;position:fixed;inset:0;
+ background:#0009;z-index:9999;
+ align-items:center;justify-content:center;
+ padding:20px;
 }
-#result{font-size:20px;color:#ca5794;font-weight:bold}
+.popup-card{
+ background:linear-gradient(135deg,#ffb6d5,#d9b5ff);
+ padding:28px;border-radius:25px;
+ text-align:center;max-width:350px;width:100%;
+ color:#713c72;
+ box-shadow:0 10px 40px #0005;
+ animation:appear .4s;
+}
+.popup-card button{
+ background:#e85c9d;color:white;width:100%;
+ margin-top:12px;
+}
 </style>
 </head>
 <body>
@@ -108,20 +121,20 @@ input{
  <div class="illustration">💌🌸</div>
  <h1>Привет, прекрасная!</h1>
  <p>У меня к тебе небольшое предложение...</p>
- <p>Но прежде чем перейти к самому интересному, я хочу узнать тебя немного лучше.</p>
+ <p>Но сначала я хочу узнать тебя немного лучше.</p>
  <p>Готова пройти маленький романтический опрос?</p>
  <button class="main" onclick="begin()">НАЧАТЬ ПРИКЛЮЧЕНИЕ 💗</button>
- <p class="note">Внимание: возможны улыбки и бабочки в животе 🦋</p>
+ <p class="note">Возможны улыбки и бабочки в животе 🦋</p>
 </div>
 
 <!-- ВОПРОСЫ -->
 <div class="screen" id="quiz">
- <div class="illustration" id="emoji">🌷</div>
+ <div class="illustration" id="emoji">🌸</div>
  <div class="step" id="step">ВОПРОС 1 ИЗ 7</div>
  <div class="progress"><div class="bar" id="bar"></div></div>
  <h2 id="question"></h2>
  <div id="answers"></div>
- <p class="note" id="hint">Выбирай то, что тебе нравится ❤️</p>
+ <p class="note">Выбирай то, что тебе нравится ❤️</p>
 </div>
 
 <!-- ИМЯ -->
@@ -142,7 +155,7 @@ input{
  <p>Обещаю хорошее настроение, приятную атмосферу и улыбки!</p>
  <div id="finalArea">
   <button id="yes" onclick="accepted()">ДА! ❤️</button>
-  <button id="no" onclick="rejected()">НЕТ 🙈</button>
+  <button id="no" type="button">НЕТ 🙈</button>
  </div>
  <p class="note" id="laugh">Выбор за тобой... 😏</p>
 </div>
@@ -165,6 +178,17 @@ input{
  <p>В любом случае желаю тебе побольше улыбок! 💗</p>
 </div>
 
+</div>
+
+<!-- ВСПЛЫВАЮЩЕЕ СООБЩЕНИЕ -->
+<div id="popup">
+ <div class="popup-card">
+  <div style="font-size:65px">😈💗</div>
+  <h2>ПОПАЛАСЬ!</h2>
+  <h2>ТЫ ОТ МЕНЯ НИКУДА НЕ ДЕНЕШЬСЯ!</h2>
+  <p style="font-size:20px;font-weight:bold">СОГЛАШАЙСЯ! 😂❤️</p>
+  <button onclick="closePopup()">ЛАДНО, ЗАКРЫТЬ 😂</button>
+ </div>
 </div>
 
 <script>
@@ -209,17 +233,17 @@ const questions=[
 let current=0;
 let choices=[];
 
+function go(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo(0,0);
+}
+
 function begin(){
  current=0;
  choices=[];
  showQuestion();
  go("quiz");
-}
-
-function go(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
 }
 
 function showQuestion(){
@@ -230,8 +254,10 @@ function showQuestion(){
  document.getElementById("bar").style.width=
  (current/questions.length*100)+"%";
  document.getElementById("question").textContent=q.q;
+
  const box=document.getElementById("answers");
  box.innerHTML="";
+
  q.a.forEach((answer,index)=>{
   let btn=document.createElement("button");
   btn.className="option";
@@ -255,7 +281,7 @@ function select(index){
 function showDate(){
  let name=document.getElementById("girlName").value.trim();
  if(!name){
-  document.getElementById("girlName").placeholder="Ну хотя бы имя напиши 😁";
+  document.getElementById("girlName").placeholder="Напиши своё имя 😁";
   return;
  }
  document.getElementById("dateTitle").textContent=
@@ -263,40 +289,58 @@ function showDate(){
  go("dateScreen");
 }
 
-let dodges=0;
 let noButton=document.getElementById("no");
 let area=document.getElementById("finalArea");
+let attempts=0;
+let popupShown=false;
+
+const laughs=[
+ "ХА-ХА! НЕ ПОЙМАЕШЬ! 😂",
+ "МИМО! 🤣",
+ "Я УБЕГАЮ! 🏃‍♀️",
+ "НИ ЗА ЧТО! 😜",
+ "ПОПРОБУЙ ЕЩЁ! 🙈",
+ "ЛОВИ ВЕТЕР! 💨",
+ "АХАХАХА! 😂",
+ "Я НЕУЛОВИМАЯ! 💃"
+];
 
 function escapeNo(e){
- if(dodges>=7)return;
  if(e)e.preventDefault();
- dodges++;
- const maxX=area.clientWidth-noButton.offsetWidth;
- const maxY=area.clientHeight-noButton.offsetHeight;
+
+ attempts++;
+
+ const maxX=Math.max(0,area.clientWidth-noButton.offsetWidth);
+ const maxY=Math.max(0,area.clientHeight-noButton.offsetHeight);
+
  noButton.style.left=Math.random()*maxX+"px";
  noButton.style.top=Math.random()*maxY+"px";
 
- const laughs=[
- "Ха-ха! Не поймаешь! 😂",
- "Ой, мимо! 🤣",
- "Я слишком быстрая! 🏃‍♀️",
- "Попробуй ещё раз! 😜",
- "Нет-нет, не так быстро! 😂",
- "Хи-хи-хи! 🙈",
- "Ладно, я сдаюсь... 😅"
- ];
- document.getElementById("laugh").textContent=
- laughs[Math.min(dodges-1,laughs.length-1)];
+ noButton.textContent=laughs[Math.floor(Math.random()*laughs.length)];
 
- if(dodges>=7){
-  noButton.textContent="НЕТ, спасибо";
-  document.getElementById("laugh").textContent=
-  "Ладно, больше не убегаю. Решай сама ❤️";
+ document.getElementById("laugh").textContent=
+ "АХАХА! ПОПРОБУЙ ЕЩЁ! 🤣❤️";
+
+ if(attempts>=7 && !popupShown){
+  popupShown=true;
+  document.getElementById("popup").style.display="flex";
  }
 }
 
+// Убегает от мышки
 noButton.addEventListener("pointerenter",escapeNo);
+
+// Убегает от прикосновения
 noButton.addEventListener("touchstart",escapeNo,{passive:false});
+
+// При попытке нажать тоже убегает
+noButton.addEventListener("click",escapeNo);
+
+function closePopup(){
+ document.getElementById("popup").style.display="none";
+ document.getElementById("laugh").textContent=
+ "Ха-ха, предупреждение получено! 😈❤️";
+}
 
 function accepted(){
  go("yesScreen");
@@ -306,7 +350,7 @@ function rejected(){
  go("noScreen");
 }
 
-// Плавающие сердечки
+// Сердечки
 setInterval(()=>{
  const h=document.createElement("div");
  h.className="heart";
