@@ -3,364 +3,802 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Маленькое расследование любви ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#100e25">
+<title>Екатерина — Тайна одной звезды</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;
- font-family:'Trebuchet MS',Arial,sans-serif;
- background:linear-gradient(135deg,#ffe0ed,#e9d9ff,#ffd9ed);
- color:#583b62;overflow-x:hidden;
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+:root {
+ --gold:#f6d89b;
+ --pink:#f4b8d0;
+ --white:#fff5f8;
+ --purple:#a98be8;
 }
-button{font:inherit;cursor:pointer}
-.heart{
- position:fixed;bottom:-30px;
- animation:fly 7s linear forwards;
- pointer-events:none;z-index:0;
+
+* {
+ box-sizing:border-box;
+ margin:0;
+ padding:0;
 }
-@keyframes fly{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+
+body {
+ min-height:100vh;
+ background:
+ radial-gradient(ellipse at 50% 100%,#36244f 0%,transparent 60%),
+ linear-gradient(160deg,#090b20,#17112e 55%,#251630);
+ color:var(--white);
+ font-family:Montserrat,sans-serif;
+ overflow-x:hidden;
 }
-.container{
- position:relative;z-index:1;
- width:92%;max-width:480px;
- margin:30px auto;padding:25px 20px;
- background:#ffffffdf;border:2px solid white;
- border-radius:28px;
- box-shadow:0 15px 50px #a46d9c33;
- text-align:center;
+
+button {
+ font-family:inherit;
 }
-.screen{display:none}
-.screen.active{display:block;animation:appear .4s}
-@keyframes appear{
- from{opacity:0;transform:translateY(15px)}
- to{opacity:1;transform:translateY(0)}
-}
-.illustration{font-size:78px;margin:12px}
-h1{font-size:29px;color:#d45c9a}
-h2{color:#c45191;font-size:23px}
-p{line-height:1.6}
-button{
- border:0;border-radius:16px;
- padding:15px;font-size:16px;font-weight:bold;
- transition:transform .2s;
-}
-button:active{transform:scale(.96)}
-.main{
- width:100%;background:linear-gradient(120deg,#ed77ad,#ba82ed);
- color:white;margin-top:20px;
- box-shadow:0 6px 15px #d77ab455;
-}
-.option{
- display:block;width:100%;margin:10px 0;
- background:#fff0f7;color:#804e77;
- border:2px solid #f4d0e7;
-}
-.option:hover{background:#ffdeee}
-.progress{
- height:9px;background:#f3d9eb;
- border-radius:20px;margin:20px 0;overflow:hidden;
-}
-.bar{
- height:100%;width:0;
- background:linear-gradient(90deg,#ed77ad,#b77bea);
- transition:.4s;
-}
-.step{font-size:13px;color:#ad83aa}
-.note{font-size:13px;color:#a27c9e}
-input{
- width:100%;padding:14px;
- border:2px solid #edc6df;border-radius:14px;
- font-size:16px;outline:none;color:#684c69;
-}
-#finalArea{
- position:relative;height:190px;margin-top:20px;
+
+#sky {
+ position:fixed;
+ inset:0;
+ pointer-events:none;
  overflow:hidden;
+ z-index:0;
 }
-#yes,#no{
- position:absolute;width:125px;
- top:65px;
+
+.star {
+ position:absolute;
+ background:#fff;
+ border-radius:50%;
+ animation:twinkle 3s infinite alternate;
 }
-#yes{
- left:calc(50% - 135px);
- background:#e85c9d;color:white;
- box-shadow:0 5px 12px #e85c9d55;
+
+@keyframes twinkle {
+ from {opacity:.15;transform:scale(.7)}
+ to {opacity:1;transform:scale(1.5)}
 }
-#no{
- left:calc(50% + 10px);
- background:#77758b;color:white;
- z-index:5;
+
+.shooting {
+ position:absolute;
+ width:100px;
+ height:1px;
+ background:linear-gradient(90deg,transparent,#fff,var(--gold),transparent);
+ transform:rotate(-35deg);
+ animation:shoot 2s linear forwards;
 }
-#popup{
- display:none;position:fixed;inset:0;
- background:#0009;z-index:9999;
- align-items:center;justify-content:center;
- padding:20px;
+
+@keyframes shoot {
+ from {transform:translate(0,0) rotate(-35deg);opacity:1}
+ to {transform:translate(-350px,350px) rotate(-35deg);opacity:0}
 }
-.popup-card{
- background:linear-gradient(135deg,#ffb6d5,#d9b5ff);
- padding:28px;border-radius:25px;
- text-align:center;max-width:350px;width:100%;
- color:#713c72;
- box-shadow:0 10px 40px #0005;
- animation:appear .4s;
+
+.petal {
+ position:fixed;
+ top:-30px;
+ pointer-events:none;
+ z-index:1;
+ animation:petalFall linear forwards;
 }
-.popup-card button{
- background:#e85c9d;color:white;width:100%;
- margin-top:12px;
+
+@keyframes petalFall {
+ to {transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+main {
+ position:relative;
+ z-index:2;
+ width:100%;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px 15px;
+}
+
+.screen {
+ display:none;
+ width:100%;
+ max-width:480px;
+ text-align:center;
+ animation:fadeIn 1s ease;
+}
+
+.screen.active {
+ display:block;
+}
+
+@keyframes fadeIn {
+ from {opacity:0;transform:translateY(22px)}
+ to {opacity:1;transform:translateY(0)}
+}
+
+.eyebrow {
+ color:var(--gold);
+ letter-spacing:4px;
+ font-size:10px;
+ text-transform:uppercase;
+ margin-bottom:20px;
+}
+
+h1,h2 {
+ font-family:'Cormorant Garamond',serif;
+ font-weight:500;
+}
+
+h1 {
+ font-size:clamp(42px,12vw,65px);
+ line-height:1;
+ color:var(--gold);
+ margin:20px 0;
+}
+
+h2 {
+ font-size:37px;
+ color:var(--pink);
+ margin:15px 0;
+}
+
+p {
+ color:#e8dce9;
+ font-size:14px;
+ line-height:1.9;
+ margin:15px 0;
+}
+
+.gold {
+ color:var(--gold);
+}
+
+.glow {
+ text-shadow:0 0 25px #e8b8ff90;
+}
+
+.ornament {
+ font-size:60px;
+ margin:20px;
+ filter:drop-shadow(0 0 20px #f7bddb70);
+}
+
+.btn {
+ display:inline-block;
+ background:linear-gradient(135deg,#d9ae7c,#f1d9a7);
+ color:#24172b;
+ border:0;
+ padding:15px 26px;
+ border-radius:40px;
+ font-weight:600;
+ font-size:12px;
+ letter-spacing:1px;
+ margin:20px 5px 5px;
+ cursor:pointer;
+ box-shadow:0 0 30px #e9c48b30;
+ transition:.3s;
+}
+
+.btn:active {
+ transform:scale(.94);
+}
+
+.btn.secondary {
+ background:transparent;
+ border:1px solid #e6c8a4;
+ color:var(--gold);
+}
+
+.line {
+ width:65px;
+ height:1px;
+ background:var(--gold);
+ margin:24px auto;
+ opacity:.6;
+}
+
+.card {
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ border:1px solid #ffffff20;
+ border-radius:24px;
+ padding:25px 20px;
+ margin:22px 0;
+ box-shadow:0 15px 50px #0003;
+ backdrop-filter:blur(12px);
+}
+
+.small {
+ font-size:11px;
+ color:#c6b7d0;
+ letter-spacing:1px;
+}
+
+.envelope {
+ font-size:95px;
+ cursor:pointer;
+ display:inline-block;
+ animation:float 3s infinite ease-in-out;
+ filter:drop-shadow(0 0 25px #efb7d780);
+}
+
+@keyframes float {
+ 0%,100% {transform:translateY(0)}
+ 50% {transform:translateY(-15px)}
+}
+
+.options {
+ display:grid;
+ gap:11px;
+ margin-top:25px;
+}
+
+.option {
+ border:1px solid #ffffff25;
+ background:#ffffff0b;
+ color:white;
+ padding:16px;
+ border-radius:15px;
+ cursor:pointer;
+ font-size:13px;
+ transition:.25s;
+}
+
+.option:active {
+ background:#d6ad8b40;
+ transform:scale(.97);
+}
+
+.option.correct {
+ border-color:#a7d9b3;
+ background:#a7d9b320;
+}
+
+.option.wrong {
+ border-color:#e69cae;
+ background:#e69cae20;
+}
+
+#feedback {
+ min-height:35px;
+ color:var(--gold);
+ font-size:12px;
+ margin-top:15px;
+}
+
+.progress {
+ width:100%;
+ height:3px;
+ background:#ffffff20;
+ border-radius:10px;
+ margin:25px 0;
+}
+
+#progressBar {
+ width:0;
+ height:100%;
+ background:var(--gold);
+ border-radius:10px;
+ transition:.6s;
+}
+
+.book {
+ background:linear-gradient(135deg,#5b365c,#2a203e);
+ border:2px solid #d6b27c;
+ padding:30px 22px;
+ border-radius:7px 24px 24px 7px;
+ box-shadow:inset 8px 0 #ffffff10,0 20px 60px #0005;
+}
+
+.book p {
+ font-family:'Cormorant Garamond',serif;
+ font-size:22px;
+ line-height:1.65;
+}
+
+.finalStar {
+ font-size:100px;
+ animation:starGlow 3s infinite alternate;
+}
+
+@keyframes starGlow {
+ from {filter:drop-shadow(0 0 10px #ffe1a0)}
+ to {filter:drop-shadow(0 0 45px #ffe1a0)}
+}
+
+#secret {
+ display:none;
+ margin-top:25px;
+}
+
+#secret.show {
+ display:block;
+ animation:fadeIn 1.5s;
+}
+
+.footer {
+ margin-top:35px;
+ color:#9c8cae;
+ font-size:10px;
+ letter-spacing:2px;
+}
+
+#toast {
+ position:fixed;
+ top:20px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#382443;
+ border:1px solid #d6b27c70;
+ padding:13px 20px;
+ border-radius:30px;
+ z-index:20;
+ display:none;
+ font-size:12px;
 }
 </style>
 </head>
+
 <body>
 
-<div class="container">
+<div id="sky"></div>
+<div id="toast"></div>
 
-<!-- СТАРТ -->
-<div class="screen active" id="start">
- <div class="illustration">💌🌸</div>
- <h1>Привет, прекрасная!</h1>
- <p>У меня к тебе небольшое предложение...</p>
- <p>Но сначала я хочу узнать тебя немного лучше.</p>
- <p>Готова пройти маленький романтический опрос?</p>
- <button class="main" onclick="begin()">НАЧАТЬ ПРИКЛЮЧЕНИЕ 💗</button>
- <p class="note">Возможны улыбки и бабочки в животе 🦋</p>
-</div>
+<main>
 
-<!-- ВОПРОСЫ -->
-<div class="screen" id="quiz">
- <div class="illustration" id="emoji">🌸</div>
- <div class="step" id="step">ВОПРОС 1 ИЗ 7</div>
- <div class="progress"><div class="bar" id="bar"></div></div>
- <h2 id="question"></h2>
- <div id="answers"></div>
- <p class="note">Выбирай то, что тебе нравится ❤️</p>
-</div>
+<!-- ЭКРАН 1 -->
+<section class="screen active" id="s0">
 
-<!-- ИМЯ -->
-<div class="screen" id="nameScreen">
- <div class="illustration">💝</div>
- <h2>Последний штрих!</h2>
- <p>Как тебя называть, прекрасная?</p>
- <input id="girlName" placeholder="Напиши своё имя...">
- <button class="main" onclick="showDate()">ПРОДОЛЖИТЬ ❤️</button>
-</div>
+ <div class="eyebrow">Секретная история № 001</div>
 
-<!-- СВИДАНИЕ -->
-<div class="screen" id="dateScreen">
- <div class="illustration">🥹❤️🌹</div>
- <h1 id="dateTitle">А теперь главный вопрос...</h1>
- <p>Мне очень понравилось узнавать тебя получше.</p>
- <h2>Пойдёшь со мной на свидание? 🥰</h2>
- <p>Обещаю хорошее настроение, приятную атмосферу и улыбки!</p>
- <div id="finalArea">
-  <button id="yes" onclick="accepted()">ДА! ❤️</button>
-  <button id="no" type="button">НЕТ 🙈</button>
+ <div class="ornament">🌙</div>
+
+ <h1>Однажды<br>в сказке...</h1>
+
+ <div class="line"></div>
+
+ <p>
+ Говорят, что где-то среди миллионов звёзд
+ существует одна особенная история.
+ </p>
+
+ <p>
+ И сегодня её главной героиней станет
+ <span class="gold">Екатерина</span>.
+ </p>
+
+ <button class="btn" onclick="go(1)">
+ НАЧАТЬ ПУТЕШЕСТВИЕ ✨
+ </button>
+
+ <div class="footer">НЕБОЛЬШАЯ СКАЗКА ДЛЯ ТЕБЯ</div>
+
+</section>
+
+<!-- ЭКРАН 2 -->
+<section class="screen" id="s1">
+
+ <div class="eyebrow">Глава первая · Послание</div>
+
+ <h2>Ты получила письмо</h2>
+
+ <p>
+ Оно пришло неизвестно откуда.
+ На конверте написано только одно имя...
+ </p>
+
+ <div class="card">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <p class="gold">Для Екатерины</p>
+  <div class="small">НАЖМИ НА КОНВЕРТ</div>
  </div>
- <p class="note" id="laugh">Выбор за тобой... 😏</p>
-</div>
 
-<!-- ДА -->
-<div class="screen" id="yesScreen">
- <div class="illustration">💑🌹💞</div>
- <h1>УРАААА!!!</h1>
- <p>Кажется, кто-то только что сделал меня самым счастливым человеком! ❤️</p>
- <h2>Тогда свиданию быть! 🥰</h2>
- <p>Осталось только выбрать место и день. Обещаю, будет красиво!</p>
- <div class="illustration">💐💗✨</div>
-</div>
-
-<!-- НЕТ -->
-<div class="screen" id="noScreen">
- <div class="illustration">🥺🌷</div>
- <h1>Ничего страшного ❤️</h1>
- <p>Спасибо, что ответила честно. Главное, чтобы тебе было комфортно.</p>
- <p>В любом случае желаю тебе побольше улыбок! 💗</p>
-</div>
-
-</div>
-
-<!-- ВСПЛЫВАЮЩЕЕ СООБЩЕНИЕ -->
-<div id="popup">
- <div class="popup-card">
-  <div style="font-size:65px">😈💗</div>
-  <h2>ПОПАЛАСЬ!</h2>
-  <h2>ТЫ ОТ МЕНЯ НИКУДА НЕ ДЕНЕШЬСЯ!</h2>
-  <p style="font-size:20px;font-weight:bold">СОГЛАШАЙСЯ! 😂❤️</p>
-  <button onclick="closePopup()">ЛАДНО, ЗАКРЫТЬ 😂</button>
+ <div id="letter" style="display:none">
+  <div class="line"></div>
+  <p>
+  Привет, Катя! ❤️
+  </p>
+  <p>
+  Возможно, этот день ничем не отличается от остальных.
+  Но кто-то решил сделать его немного волшебнее.
+  </p>
+  <p class="gold">
+  У тебя впереди небольшое приключение.
+  </p>
+  <button class="btn" onclick="go(2)">ПРОДОЛЖИТЬ</button>
  </div>
-</div>
+
+</section>
+
+<!-- ЭКРАН 3 -->
+<section class="screen" id="s2">
+
+ <div class="eyebrow">Глава вторая · Волшебный лес</div>
+
+ <div class="ornament">🌲</div>
+
+ <h2>Три тропинки</h2>
+
+ <p>
+ Ты оказалась в волшебном лесу.
+ Перед тобой три дороги.
+ Каждая хранит маленькую тайну.
+ </p>
+
+ <div class="options">
+  <button class="option" onclick="path(0)">🌹 Тропа роз</button>
+  <button class="option" onclick="path(1)">🌙 Тропа луны</button>
+  <button class="option" onclick="path(2)">✨ Тропа звёзд</button>
+ </div>
+
+ <p id="pathText" class="gold"></p>
+
+ <button id="pathNext" class="btn" style="display:none" onclick="go(3)">
+ ИДТИ ДАЛЬШЕ
+ </button>
+
+</section>
+
+<!-- ЭКРАН 4 -->
+<section class="screen" id="s3">
+
+ <div class="eyebrow">Глава третья · Загадка</div>
+
+ <div class="ornament">🔮</div>
+
+ <h2>Загадка звёзд</h2>
+
+ <div class="card">
+  <p>
+  Что может сделать обычный день
+  немного прекраснее, даже если
+  вокруг ничего не изменилось?
+  </p>
+
+  <div class="options">
+   <button class="option" onclick="answer(0)">Новая погода</button>
+   <button class="option" onclick="answer(1)">Улыбка дорогого человека</button>
+   <button class="option" onclick="answer(2)">Золотая корона</button>
+  </div>
+
+  <div id="feedback"></div>
+ </div>
+
+ <button id="answerNext" class="btn" style="display:none" onclick="go(4)">
+ ОТКРЫТЬ ТАЙНУ
+ </button>
+
+</section>
+
+<!-- ЭКРАН 5 -->
+<section class="screen" id="s4">
+
+ <div class="eyebrow">Глава четвёртая · Маленькое чудо</div>
+
+ <div class="ornament">🦋</div>
+
+ <h2>Знаешь, Катя...</h2>
+
+ <div class="card">
+  <p>
+  Есть люди, с которыми даже тишина
+  становится уютнее.
+  </p>
+
+  <p>
+  Есть улыбки, которые хочется
+  запоминать.
+  </p>
+
+  <p>
+  И есть моменты, когда хочется
+  остановить время хотя бы ненадолго.
+  </p>
+
+  <div class="line"></div>
+
+  <p class="gold">
+  Возможно, именно поэтому
+  эта маленькая сказка появилась.
+  </p>
+ </div>
+
+ <button class="btn" onclick="go(5)">
+ Я ГОТОВА К ФИНАЛУ
+ </button>
+
+</section>
+
+<!-- ЭКРАН 6 -->
+<section class="screen" id="s5">
+
+ <div class="eyebrow">Глава пятая · Волшебная книга</div>
+
+ <div class="ornament">📖</div>
+
+ <h2>Книга желаний</h2>
+
+ <p>В этой книге есть одно пустое место.</p>
+
+ <div class="book">
+  <div class="small gold">СТРАНИЦА № 13</div>
+  <p>
+  Пусть у Екатерины будет побольше
+  причин улыбаться.
+  </p>
+  <p>
+  Пусть рядом будут люди,
+  с которыми можно быть собой.
+  </p>
+  <p>
+  И пусть однажды сбудется
+  то самое желание,
+  о котором она пока молчит.
+  </p>
+  <div class="line"></div>
+  <p class="gold">Эта страница ещё не закончена...</p>
+ </div>
+
+ <button class="btn" onclick="go(6)">
+ НАЙТИ ПОСЛЕДНЮЮ ЗВЕЗДУ
+ </button>
+
+</section>
+
+<!-- ЭКРАН 7 -->
+<section class="screen" id="s6">
+
+ <div class="eyebrow">Глава шестая · Последняя звезда</div>
+
+ <div class="finalStar">⭐</div>
+
+ <h2>Нашла!</h2>
+
+ <p>
+ Но звезда не хочет просто так
+ раскрывать свою тайну.
+ </p>
+
+ <div class="card">
+  <p class="gold">
+  «Я появляюсь, когда кто-то думает
+  о тебе с теплом.
+  Меня нельзя потрогать,
+  но иногда меня можно почувствовать.
+  Что я?»
+  </p>
+
+  <div class="options">
+   <button class="option" onclick="starAnswer(0)">Ветер</button>
+   <button class="option" onclick="starAnswer(1)">Искреннее внимание</button>
+   <button class="option" onclick="starAnswer(2)">Волшебная пыльца</button>
+  </div>
+
+  <div id="starFeedback"></div>
+ </div>
+
+ <button class="btn" id="starNext" style="display:none" onclick="go(7)">
+ УЗНАТЬ СЕКРЕТ ✨
+ </button>
+
+</section>
+
+<!-- ФИНАЛ -->
+<section class="screen" id="s7">
+
+ <div class="eyebrow">Последняя глава · Без названия</div>
+
+ <div class="finalStar">🌌</div>
+
+ <h1>Екатерина...</h1>
+
+ <div class="line"></div>
+
+ <p>
+ Ты прошла всю эту маленькую сказку.
+ Но знаешь, что самое интересное?
+ </p>
+
+ <p>
+ У этой истории нет заранее написанного конца.
+ </p>
+
+ <p class="gold">
+ Потому что самые красивые истории
+ иногда начинаются совершенно неожиданно.
+ </p>
+
+ <div class="card">
+  <div class="ornament">💫</div>
+
+  <h2>И вот твоя тайна...</h2>
+
+  <p>
+  Где-то есть человек, который
+  захотел подарить тебе несколько
+  минут хорошего настроения.
+  </p>
+
+  <p>
+  Он не знает, какой будет следующая
+  глава этой истории.
+  Но ему очень хочется,
+  чтобы ты в ней улыбалась.
+  </p>
+
+  <button class="btn" onclick="reveal()">ОТКРЫТЬ ПОСЛЕДНИЙ СЕКРЕТ</button>
+
+  <div id="secret">
+   <div class="line"></div>
+   <div class="ornament">❤️</div>
+   <h2>Может быть...</h2>
+   <p>
+   эта история однажды получит продолжение.
+   </p>
+   <p class="gold">
+   И, возможно, следующую главу
+   мы напишем уже вместе.
+   </p>
+   <p>
+   А пока просто знай:
+   твоя улыбка — уже прекрасный финал
+   этой маленькой сказки.
+   </p>
+   <div class="footer">ИСТОРИЯ ТОЛЬКО НАЧИНАЕТСЯ...</div>
+  </div>
+ </div>
+
+ <button class="btn secondary" onclick="restart()">
+ ПРОЧИТАТЬ СКАЗКУ ЕЩЁ РАЗ
+ </button>
+
+</section>
+
+</main>
 
 <script>
-const questions=[
- {
- emoji:"🌸",
- q:"Какой отдых тебе нравится больше всего?",
- a:["🌊 Море и пляж","🏡 Уютный вечер дома","🌃 Прогулки по городу","🏞️ Путешествия и приключения"]
- },
- {
- emoji:"🍓",
- q:"Что ты больше всего любишь?",
- a:["🍫 Шоколад и сладости","🌹 Цветы и подарки","🐱 Милых животных","🎁 Неожиданные сюрпризы"]
- },
- {
- emoji:"🎬",
- q:"Какой вечер тебе по душе?",
- a:["🎥 Фильм и плед","🍕 Вкусная еда и разговоры","💃 Танцы и веселье","🌙 Романтическая прогулка"]
- },
- {
- emoji:"💗",
- q:"Что для тебя важнее в человеке?",
- a:["😂 Чувство юмора","❤️ Забота и внимание","🤝 Честность","🥰 Нежность"]
- },
- {
- emoji:"🌷",
- q:"Какие цветы тебе нравятся?",
- a:["🌹 Розы","🌷 Тюльпаны","🌻 Подсолнухи","💐 Люблю любые"]
- },
- {
- emoji:"✨",
- q:"Какой подарок тебя обрадует?",
- a:["💌 Милое письмо","💎 Что-нибудь красивое","🍰 Сладкий сюрприз","❤️ Внимание и забота"]
- },
- {
- emoji:"🥰",
- q:"Что заставляет тебя улыбаться?",
- a:["😂 Хорошие шутки","💬 Приятные сообщения","🌹 Неожиданные поступки","🫂 Тёплые объятия"]
- }
-];
+
+// СОЗДАНИЕ ЗВЁЗДНОГО НЕБА
+
+const sky=document.getElementById("sky");
+
+for(let i=0;i<120;i++){
+ const s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.width=(Math.random()*3+1)+"px";
+ s.style.height=s.style.width;
+ s.style.animationDelay=Math.random()*4+"s";
+ sky.appendChild(s);
+}
+
+// ПАДАЮЩИЕ ЗВЁЗДЫ
+
+function shootingStar(){
+ const s=document.createElement("div");
+ s.className="shooting";
+ s.style.left=(40+Math.random()*70)+"%";
+ s.style.top=(Math.random()*45)+"%";
+ sky.appendChild(s);
+ setTimeout(()=>s.remove(),2200);
+}
+setInterval(shootingStar,3500);
+
+// ЛЕПЕСТКИ
+
+function petals(){
+ const p=document.createElement("div");
+ p.className="petal";
+ p.textContent=["🌸","🌹","✨","💗"][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+"%";
+ p.style.fontSize=(12+Math.random()*16)+"px";
+ p.style.animationDuration=(6+Math.random()*6)+"s";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),12000);
+}
+setInterval(petals,900);
+
+// ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
 
 let current=0;
-let choices=[];
 
-function go(id){
- document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- window.scrollTo(0,0);
+function go(n){
+ document.getElementById("s"+current).classList.remove("active");
+ current=n;
+ document.getElementById("s"+current).classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ const bar=document.getElementById("progressBar");
+ localStorage.setItem("katyaQuest",n);
 }
 
-function begin(){
- current=0;
- choices=[];
- showQuestion();
- go("quiz");
+// ПИСЬМО
+
+function openLetter(){
+ const letter=document.getElementById("letter");
+ letter.style.display="block";
 }
 
-function showQuestion(){
- const q=questions[current];
- document.getElementById("emoji").textContent=q.emoji;
- document.getElementById("step").textContent=
- "ВОПРОС "+(current+1)+" ИЗ "+questions.length;
- document.getElementById("bar").style.width=
- (current/questions.length*100)+"%";
- document.getElementById("question").textContent=q.q;
+// ВЫБОР ТРОПИНКИ
 
- const box=document.getElementById("answers");
- box.innerHTML="";
+let selectedPath=false;
 
- q.a.forEach((answer,index)=>{
-  let btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=answer;
-  btn.onclick=()=>select(index);
-  box.appendChild(btn);
- });
-}
-
-function select(index){
- choices.push(questions[current].a[index]);
- current++;
- if(current<questions.length){
-  showQuestion();
- }else{
-  document.getElementById("bar").style.width="100%";
-  go("nameScreen");
- }
-}
-
-function showDate(){
- let name=document.getElementById("girlName").value.trim();
- if(!name){
-  document.getElementById("girlName").placeholder="Напиши своё имя 😁";
-  return;
- }
- document.getElementById("dateTitle").textContent=
- "Ну что, "+name+"? 💗";
- go("dateScreen");
-}
-
-let noButton=document.getElementById("no");
-let area=document.getElementById("finalArea");
-let attempts=0;
-let popupShown=false;
-
-const laughs=[
- "ХА-ХА! НЕ ПОЙМАЕШЬ! 😂",
- "МИМО! 🤣",
- "Я УБЕГАЮ! 🏃‍♀️",
- "НИ ЗА ЧТО! 😜",
- "ПОПРОБУЙ ЕЩЁ! 🙈",
- "ЛОВИ ВЕТЕР! 💨",
- "АХАХАХА! 😂",
- "Я НЕУЛОВИМАЯ! 💃"
+const paths=[
+ "🌹 Ты выбрала розы. Они напоминают, что нежность может быть очень сильной.",
+ "🌙 Ты выбрала луну. Она напоминает, что даже в темноте есть свет.",
+ "✨ Ты выбрала звёзды. Они напоминают, что у каждого человека есть своё сияние."
 ];
 
-function escapeNo(e){
- if(e)e.preventDefault();
+function path(n){
+ document.getElementById("pathText").textContent=paths[n];
+ document.getElementById("pathNext").style.display="inline-block";
+ selectedPath=true;
+}
 
- attempts++;
+// ЗАГАДКА
 
- const maxX=Math.max(0,area.clientWidth-noButton.offsetWidth);
- const maxY=Math.max(0,area.clientHeight-noButton.offsetHeight);
+let answered=false;
 
- noButton.style.left=Math.random()*maxX+"px";
- noButton.style.top=Math.random()*maxY+"px";
+function answer(n){
+ if(answered)return;
 
- noButton.textContent=laughs[Math.floor(Math.random()*laughs.length)];
+ const buttons=document.querySelectorAll("#s3 .option");
 
- document.getElementById("laugh").textContent=
- "АХАХА! ПОПРОБУЙ ЕЩЁ! 🤣❤️";
-
- if(attempts>=7 && !popupShown){
-  popupShown=true;
-  document.getElementById("popup").style.display="flex";
+ if(n===1){
+  buttons[n].classList.add("correct");
+  document.getElementById("feedback").textContent=
+  "Правильно! Иногда один человек способен изменить весь день. ❤️";
+  answered=true;
+  document.getElementById("answerNext").style.display="inline-block";
+ }else{
+  buttons[n].classList.add("wrong");
+  document.getElementById("feedback").textContent=
+  "Не совсем... Попробуй ещё раз. Подумай сердцем 💗";
  }
 }
 
-// Убегает от мышки
-noButton.addEventListener("pointerenter",escapeNo);
+// ПОСЛЕДНЯЯ ЗАГАДКА
 
-// Убегает от прикосновения
-noButton.addEventListener("touchstart",escapeNo,{passive:false});
+let starSolved=false;
 
-// При попытке нажать тоже убегает
-noButton.addEventListener("click",escapeNo);
+function starAnswer(n){
+ if(starSolved)return;
 
-function closePopup(){
- document.getElementById("popup").style.display="none";
- document.getElementById("laugh").textContent=
- "Ха-ха, предупреждение получено! 😈❤️";
+ const buttons=document.querySelectorAll("#s6 .option");
+
+ if(n===1){
+  buttons[n].classList.add("correct");
+  document.getElementById("starFeedback").textContent=
+  "Ты разгадала её. Иногда самое прекрасное — то, что нельзя увидеть. ❤️";
+  starSolved=true;
+  document.getElementById("starNext").style.display="inline-block";
+ }else{
+  buttons[n].classList.add("wrong");
+  document.getElementById("starFeedback").textContent=
+  "Звезда ещё не раскрыла тайну. Попробуй ещё.";
+ }
 }
 
-function accepted(){
- go("yesScreen");
+// ФИНАЛЬНЫЙ СЕКРЕТ
+
+function reveal(){
+ document.getElementById("secret").classList.add("show");
+ document.querySelector("#s7 .finalStar").textContent="💖";
+
+ for(let i=0;i<30;i++){
+  setTimeout(petals,i*100);
+ }
 }
 
-function rejected(){
- go("noScreen");
+// ПЕРЕЗАПУСК
+
+function restart(){
+ localStorage.removeItem("katyaQuest");
+ location.reload();
 }
 
-// Сердечки
-setInterval(()=>{
- const h=document.createElement("div");
- h.className="heart";
- h.textContent=["❤️","💕","💗","🌸","💖"][Math.floor(Math.random()*5)];
- h.style.left=Math.random()*100+"%";
- h.style.fontSize=(15+Math.random()*20)+"px";
- h.style.animationDuration=(5+Math.random()*5)+"s";
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),10000);
-},650);
+// ЛЁГКАЯ ЗАЩИТА ОТ СЛУЧАЙНОГО ВЫХОДА
+
+window.addEventListener("beforeunload",()=>{
+ localStorage.setItem("katyaQuest",current);
+});
+
 </script>
 </body>
 </html>
