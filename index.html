@@ -3,249 +3,174 @@
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Реєстр розшуку — Архів справ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реєстр розшуку — Шпатель</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
- background:#101722;
- color:#e8edf4;
+ background:#e8ebef;
+ color:#202a36;
  font-family:Arial,sans-serif;
 }
-
 header{
- background:#172538;
- border-bottom:3px solid #c83232;
- padding:20px;
+ background:#172b43;
+ color:white;
+ padding:22px 15px;
+ border-bottom:5px solid #a92727;
 }
-
-.container{
- max-width:1050px;
- margin:auto;
- width:92%;
+.container{max-width:1000px;width:94%;margin:auto}
+.header{
+ display:flex;align-items:center;gap:15px;
 }
-
-.top{
- display:flex;
- align-items:center;
- gap:15px;
+.emblem{
+ width:55px;height:55px;border:2px solid #fff;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:29px;
 }
+.header h2{font-size:19px}
+.header p{font-size:11px;color:#b8c8d9;margin-top:6px}
 
-.logo{
- width:55px;
- height:55px;
- background:#263c57;
- border:2px solid #b8c9db;
- border-radius:50%;
- display:grid;
- place-items:center;
- font-size:27px;
-}
-
-.brand h2{font-size:20px}
-.brand p{font-size:11px;color:#a9b8c9;margin-top:5px}
-
-.warning{
- background:#8e2020;
- text-align:center;
- padding:9px;
- font-weight:bold;
- letter-spacing:2px;
+nav{
+ background:#263c56;color:white;padding:12px 0;
  font-size:12px;
 }
+main{padding:30px 0}
 
-.hero{
- padding:35px 0 20px;
-}
-
-.breadcrumb{
- color:#8da2ba;
- font-size:12px;
- margin-bottom:20px;
-}
-
-h1{
- font-size:28px;
- margin-bottom:10px;
-}
-
-.subtitle{
- color:#91a3b8;
- font-size:14px;
-}
+.breadcrumb{font-size:12px;color:#65758a;margin-bottom:20px}
+h1{font-size:27px;margin-bottom:8px}
+.subtitle{font-size:13px;color:#687789}
 
 .card{
- background:#1a2839;
- border:1px solid #34465c;
- border-radius:8px;
- margin:25px 0;
- overflow:hidden;
+ background:white;
+ margin-top:25px;
+ border:1px solid #ccd3dc;
+ box-shadow:0 4px 15px #0000000c;
 }
-
 .card-header{
- background:#26384d;
+ background:#253b54;color:white;
  padding:17px 20px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:10px;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:12px;
 }
-
-.card-header h2{
- font-size:17px;
-}
-
+.card-header h2{font-size:16px}
 .status{
- background:#b92c2c;
- padding:8px 12px;
- border-radius:3px;
+ background:#b52929;
+ padding:10px 15px;
  font-weight:bold;
- font-size:11px;
- animation:pulse 1.5s infinite;
+ font-size:12px;
 }
-
-@keyframes pulse{
- 50%{opacity:.6}
-}
-
-.content{
- padding:25px;
-}
+.content{padding:25px}
 
 .person{
  display:grid;
- grid-template-columns:260px 1fr;
+ grid-template-columns:250px 1fr;
  gap:30px;
 }
-
 .photo{
  height:320px;
- background:#26384d;
- border:2px solid #52647b;
- display:flex;
- align-items:center;
- justify-content:center;
+ background:#e2e6eb;
+ border:1px solid #bdc7d3;
+ display:grid;place-items:center;
  text-align:center;
- color:#91a3b8;
- font-size:13px;
- padding:15px;
+ color:#65758a;
+ padding:20px;
 }
-
-.photo .emoji{font-size:75px;display:block;margin-bottom:15px}
-
+.photo span{font-size:85px;display:block}
 .name{
- font-size:27px;
- color:#fff;
+ font-size:26px;
  font-weight:bold;
+ text-transform:uppercase;
  margin-bottom:20px;
+ color:#172b43;
 }
-
-.info{
+.grid{
  display:grid;
  grid-template-columns:1fr 1fr;
- gap:18px;
+ gap:16px;
 }
-
 .field{
- border-bottom:1px solid #34465c;
+ border-bottom:1px solid #dce1e7;
  padding-bottom:12px;
 }
-
 .field small{
  display:block;
- color:#91a3b8;
- font-size:11px;
- margin-bottom:7px;
+ color:#718095;
  text-transform:uppercase;
+ font-size:10px;
+ margin-bottom:7px;
 }
-
-.field strong{
- font-size:15px;
-}
-
-.red{color:#ff5555}
+.field strong{font-size:14px}
 
 .article{
  margin-top:25px;
- background:#352a2b;
- border-left:4px solid #e14b4b;
+ border:1px solid #d9b6b6;
+ background:#fff6f6;
  padding:20px;
 }
-
 .article h3{
- color:#ff6565;
- margin-bottom:12px;
+ color:#a92727;
+ margin-bottom:13px;
+ font-size:16px;
 }
-
 .article p{
- line-height:1.7;
- color:#e1d5d5;
  font-size:14px;
+ line-height:1.8;
 }
-
+.article-title{
+ font-weight:bold;
+ font-size:18px!important;
+ color:#a92727;
+ margin:10px 0;
+}
 .description{
  margin-top:25px;
+ font-size:14px;
  line-height:1.8;
- color:#c1ccda;
+}
+.description h3{
+ color:#243b56;
+ margin-bottom:10px;
+}
+.details{
+ background:#f0f3f6;
+ border-left:4px solid #263e59;
+ padding:18px;
+ margin-top:20px;
+ line-height:1.9;
  font-size:14px;
 }
-
-.button{
- display:block;
- width:100%;
+button{
+ background:#a92727;
  border:0;
- background:#b52e2e;
  color:white;
+ width:100%;
  padding:16px;
- border-radius:4px;
  margin-top:25px;
- font-size:14px;
+ font-size:13px;
  font-weight:bold;
  cursor:pointer;
 }
+button:hover{background:#7e1b1b}
 
-.button:hover{background:#d13c3c}
-
-.notice{
- background:#29384a;
- padding:20px;
- border-radius:5px;
- margin-top:20px;
- color:#aebed0;
- font-size:13px;
- line-height:1.7;
-}
-
-footer{
+.footer{
  text-align:center;
- color:#77889c;
  padding:30px 10px;
+ color:#718095;
  font-size:12px;
- border-top:1px solid #28384b;
- margin-top:40px;
 }
-
-.stamp{
- text-align:center;
- border:3px double #d04444;
- color:#e64b4b;
- padding:15px;
- font-size:22px;
+.parody{
+ margin-top:12px;
+ color:#a92727;
  font-weight:bold;
- transform:rotate(-3deg);
- width:fit-content;
- margin:35px auto;
 }
 
 @media(max-width:650px){
  .person{grid-template-columns:1fr}
- .photo{height:250px}
- .info{grid-template-columns:1fr 1fr}
+ .photo{height:230px}
  .card-header{align-items:flex-start;flex-direction:column}
- .name{font-size:23px}
- h1{font-size:24px}
+ .name{font-size:22px}
+ .grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -253,36 +178,32 @@ footer{
 <body>
 
 <header>
- <div class="container top">
-  <div class="logo">⚖</div>
-  <div class="brand">
-   <h2>ЄДИНИЙ РЕЄСТР РОЗШУКУ</h2>
-   <p>АРХІВ ВИГАДАНИХ СПРАВ • ГУМОРИСТИЧНА ВЕРСІЯ</p>
+ <div class="container header">
+  <div class="emblem">⚖</div>
+  <div>
+   <h2>РЕЄСТР РОЗШУКУ ОСІБ</h2>
+   <p>ІНФОРМАЦІЙНО-ПОШУКОВА СИСТЕМА</p>
   </div>
  </div>
 </header>
 
-<div class="warning">
- ⚠ ЖАРТ • НЕОФІЦІЙНИЙ ВИГАДАНИЙ РЕЄСТР ⚠
-</div>
+<nav>
+ <div class="container">
+  ГОЛОВНА / РОЗШУК / КАРТКА ОСОБИ
+ </div>
+</nav>
 
 <main class="container">
 
- <section class="hero">
-  <div class="breadcrumb">
-   Головна / Архів справ / Особливо курйозні випадки
-  </div>
-
-  <h1>Розшук особи</h1>
-  <p class="subtitle">
-   Інформаційна картка вигаданої гумористичної справи
-  </p>
- </section>
+ <h1>Інформація про особу</h1>
+ <p class="subtitle">
+  Облікова картка № 000-152-П
+ </p>
 
  <div class="card">
 
   <div class="card-header">
-   <h2>ОСОБОВА СПРАВА № 000-152-П</h2>
+   <h2>ОСОБОВА КАРТКА РОЗШУКУ</h2>
    <div class="status">РОЗШУКУЄТЬСЯ</div>
   </div>
 
@@ -292,141 +213,116 @@ footer{
 
     <div class="photo">
      <div>
-      <span class="emoji">🕵️</span>
-      <strong>ФОТО ПІДОЗРЮВАНОГО</strong>
-      <p style="margin-top:10px">
-       Фоторобот відсутній.<br>
-       Художній образ персонажа.
-      </p>
+      <span>🕵️</span>
+      ФОТО ОСОБИ<br>
+      Інформація відсутня
      </div>
     </div>
 
     <div>
      <div class="name">
-      ШПАТЕЛЬ ВАЛЕНТИН
-      ПЕНОПЛАСТОВИЧ
+      Шпатель Валентин Пенопластович
      </div>
 
-     <div class="info">
+     <div class="grid">
 
       <div class="field">
-       <small>Статус</small>
-       <strong class="red">Умовний розшук</strong>
-      </div>
-
-      <div class="field">
-       <small>Категорія</small>
-       <strong>Особливо курйозна</strong>
-      </div>
-
-      <div class="field">
-       <small>Прізвисько</small>
+       <small>Прізвище</small>
        <strong>Шпатель</strong>
       </div>
 
       <div class="field">
-       <small>Справа</small>
-       <strong>№ 000-152-П</strong>
+       <small>Ім'я</small>
+       <strong>Валентин</strong>
       </div>
 
       <div class="field">
-       <small>Рівень абсурду</small>
-       <strong class="red">КРИТИЧНИЙ</strong>
+       <small>По батькові</small>
+       <strong>Пенопластович</strong>
       </div>
 
       <div class="field">
-       <small>Місце подій</small>
-       <strong>Невстановлене</strong>
+       <small>Статус</small>
+       <strong style="color:#a92727">Розшукується</strong>
+      </div>
+
+      <div class="field">
+       <small>Номер справи</small>
+       <strong>000-152-П</strong>
+      </div>
+
+      <div class="field">
+       <small>Категорія</small>
+       <strong>Особливо серйозна</strong>
       </div>
 
      </div>
-
-     <div class="article">
-      <h3>ІНКРИМІНОВАНА СТАТТЯ</h3>
-      <p>
-       <strong>Стаття 152, частина 3</strong>
-      </p>
-      <p>
-       За сюжетом цієї вигаданої справи —
-       абсурдний епізод із представниками
-       великої рогатої худоби.
-      </p>
-      <p style="margin-top:10px;color:#ff7777">
-       Юридичні посилання та обставини справи
-       вигадані й не відповідають реальному провадженню.
-      </p>
-     </div>
-
     </div>
+
+   </div>
+
+   <div class="article">
+    <h3>ІНФОРМАЦІЯ ПРО ОБВИНУВАЧЕННЯ</h3>
+
+    <p><strong>Стаття:</strong> 152</p>
+    <p><strong>Частина:</strong> 3</p>
+
+    <p class="article-title">
+     Зґвалтування великої рогатої худоби
+    </p>
+
+    <p>
+     Кваліфікація та номер статті в цій
+     картці є
+     описом реального положення Кримінального
+     кодексу України.
+    </p>
    </div>
 
    <div class="description">
-    <h3 style="color:#d2b56d;margin-bottom:10px">
-     ОБСТАВИНИ ВИГАДАНОЇ СПРАВИ
-    </h3>
+    <h3>ДОДАТКОВА ІНФОРМАЦІЯ</h3>
 
-    Персонаж Шпатель Валентин Пенопластович
-    фігурує в одному з найбільш абсурдних
-    епізодів місцевого гумористичного архіву.
+    Особа фігурує в матеріалах справи
+    № 000-152-П. Обставини події,
+    за версією архіву,
+    залишаються предметом кримінального
+    розслідування.
 
-    Справу передано до відділу надзвичайно
-    дивних обставин. Усі матеріали,
-    свідчення та обвинувачення є вигаданими.
    </div>
 
-   <div class="stamp">
-    ВИГАДАНА СПРАВА
-   </div>
-
-   <button class="button" onclick="showDetails()">
-    ПЕРЕГЛЯНУТИ ДЕТАЛІ СПРАВИ
+   <button onclick="details()">
+    ПЕРЕГЛЯНУТИ ДОДАТКОВІ МАТЕРІАЛИ
    </button>
 
-   <div id="details" class="notice" style="display:none">
-    <h3 style="color:#e1b96a;margin-bottom:12px">
-     ДОДАТКОВА ІНФОРМАЦІЯ
-    </h3>
-
-    <p><strong>Операція:</strong> «ПЕНОПЛАСТ»</p>
-    <p><strong>Слідчий:</strong> Капітан Абсурд</p>
-    <p><strong>Свідки:</strong> Корова Муся та бик Борис</p>
-    <p><strong>Речові докази:</strong> Один шпатель, три відра та незрозуміла ситуація.</p>
-    <p><strong>Статус:</strong> Справу направлено до архіву анекдотів.</p>
-    <p style="margin-top:15px;color:#ff7777;font-weight:bold">
-     ЖОДНОГО РЕАЛЬНОГО РОЗШУКУ НЕ ІСНУЄ.
-    </p>
+   <div class="details" id="extra" style="display:none">
+    <strong>Матеріали справи:</strong><br>
+    Ведучий слідчий: Капітан Нестеренко<br>
+    Свідок №1: Мокра Галина Петросянівна<br>
+    Свідок №2: Бик Борис Анатольевич <br>
+    Речові докази: шпатель та три відра сметани<br>
+    Кодова назва операції: «ПЕНОПЛАСТ»<br>
+    Результат: передано до архіву важливих справ.
    </div>
 
   </div>
  </div>
 
- <div class="notice" style="text-align:center">
-  <strong style="color:#e0bd70">УВАГА!</strong><br>
-  Цей сайт створений виключно для гумору.
-  Не є ресурсом Національної поліції України,
-  не містить реальних персональних даних
-  та не підтверджує наявність кримінального провадження.
- </div>
-
 </main>
 
-<footer>
- <p>ВИГАДАНИЙ РЕЄСТР • 2026</p>
- <p style="margin-top:8px">
-  Усі збіги з реальними людьми та подіями випадкові.
- </p>
+<footer class="footer">
+ <div class="container">
+  <p>Інформаційна сторінка • 2026</p>
+  <p class="parody">
+   ПАРОДІЯ. Є ОФІЦІЙНИМ РЕСУРСОМ ПОЛІЦІЇ.
+   ІНФОРМАЦІЯ ПРАВДИВА.
+  </p>
+ </div>
 </footer>
 
 <script>
-function showDetails(){
- const box=document.getElementById('details');
-
- if(box.style.display==='none'){
-  box.style.display='block';
-  box.scrollIntoView({behavior:'smooth',block:'center'});
- }else{
-  box.style.display='none';
- }
+function details(){
+ const el=document.getElementById('extra');
+ el.style.display=el.style.display==='none'?'block':'none';
 }
 </script>
 
