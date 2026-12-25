@@ -1,727 +1,435 @@
-
+```html
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>KATERINA — Между небом и сердцем</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Реєстр розшуку — Архів справ</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Marck+Script&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+body{
+ background:#101722;
+ color:#e8edf4;
+ font-family:Arial,sans-serif;
 }
 
-body {
-    min-height: 100vh;
-    color: #f9e9d0;
-    font-family: 'Cormorant Garamond', serif;
-    background:
-        radial-gradient(ellipse at 50% 0%, #302044 0%, transparent 55%),
-        linear-gradient(145deg, #090914, #171126 55%, #090914);
-    overflow-x: hidden;
-    text-align: center;
+header{
+ background:#172538;
+ border-bottom:3px solid #c83232;
+ padding:20px;
 }
 
-button {
-    font-family: inherit;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+.container{
+ max-width:1050px;
+ margin:auto;
+ width:92%;
 }
 
-#stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
+.top{
+ display:flex;
+ align-items:center;
+ gap:15px;
 }
 
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: #fff4d5;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
+.logo{
+ width:55px;
+ height:55px;
+ background:#263c57;
+ border:2px solid #b8c9db;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:27px;
 }
 
-@keyframes twinkle {
-    0%,100% { opacity: .2; transform: scale(.7); }
-    50% { opacity: 1; transform: scale(1.5); }
+.brand h2{font-size:20px}
+.brand p{font-size:11px;color:#a9b8c9;margin-top:5px}
+
+.warning{
+ background:#8e2020;
+ text-align:center;
+ padding:9px;
+ font-weight:bold;
+ letter-spacing:2px;
+ font-size:12px;
 }
 
-.container {
-    position: relative;
-    z-index: 1;
-    width: min(92%, 760px);
-    margin: auto;
-    padding: 55px 0;
+.hero{
+ padding:35px 0 20px;
 }
 
-.screen {
-    display: none;
-    min-height: 80vh;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    animation: appear 1s ease;
+.breadcrumb{
+ color:#8da2ba;
+ font-size:12px;
+ margin-bottom:20px;
 }
 
-.screen.active {
-    display: flex;
+h1{
+ font-size:28px;
+ margin-bottom:10px;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; transform: translateY(0); }
+.subtitle{
+ color:#91a3b8;
+ font-size:14px;
 }
 
-h1 {
-    font-size: clamp(36px, 9vw, 65px);
-    font-weight: 500;
-    letter-spacing: 5px;
-    color: #f3d5a1;
-    text-shadow: 0 0 25px #c99a61;
-    margin: 20px 0;
+.card{
+ background:#1a2839;
+ border:1px solid #34465c;
+ border-radius:8px;
+ margin:25px 0;
+ overflow:hidden;
 }
 
-h2 {
-    font-size: clamp(28px, 7vw, 42px);
-    color: #f3d5a1;
-    font-weight: 500;
-    margin: 20px 0;
+.card-header{
+ background:#26384d;
+ padding:17px 20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
 }
 
-p {
-    font-size: clamp(19px, 4.5vw, 24px);
-    line-height: 1.65;
-    margin: 12px 0;
-    color: #e8d9cb;
+.card-header h2{
+ font-size:17px;
 }
 
-.script {
-    font-family: 'Marck Script', cursive;
-    font-size: clamp(27px, 6vw, 39px);
-    color: #e9bd85;
+.status{
+ background:#b92c2c;
+ padding:8px 12px;
+ border-radius:3px;
+ font-weight:bold;
+ font-size:11px;
+ animation:pulse 1.5s infinite;
 }
 
-.gold {
-    color: #f3d5a1;
+@keyframes pulse{
+ 50%{opacity:.6}
 }
 
-.ornament {
-    color: #cda46f;
-    font-size: 28px;
-    letter-spacing: 12px;
-    margin: 18px;
+.content{
+ padding:25px;
 }
 
-.btn {
-    border: 1px solid #cda46f;
-    background: linear-gradient(135deg, #77513e, #39283b);
-    color: #fff0d8;
-    padding: 15px 32px;
-    border-radius: 35px;
-    font-size: 19px;
-    margin-top: 25px;
-    box-shadow: 0 0 22px #b88b5b33;
-    transition: .3s;
+.person{
+ display:grid;
+ grid-template-columns:260px 1fr;
+ gap:30px;
 }
 
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 0 30px #d8ad75aa;
+.photo{
+ height:320px;
+ background:#26384d;
+ border:2px solid #52647b;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ color:#91a3b8;
+ font-size:13px;
+ padding:15px;
 }
 
-.btn:active {
-    transform: scale(.97);
+.photo .emoji{font-size:75px;display:block;margin-bottom:15px}
+
+.name{
+ font-size:27px;
+ color:#fff;
+ font-weight:bold;
+ margin-bottom:20px;
 }
 
-.card {
-    width: 100%;
-    padding: 28px 22px;
-    border: 1px solid #b9956b66;
-    background: #ffffff08;
-    backdrop-filter: blur(8px);
-    border-radius: 22px;
-    box-shadow: 0 0 35px #00000033;
-    margin: 20px 0;
+.info{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:18px;
 }
 
-.big-icon {
-    font-size: 75px;
-    filter: drop-shadow(0 0 18px #e6b77c);
-    margin: 20px;
+.field{
+ border-bottom:1px solid #34465c;
+ padding-bottom:12px;
 }
 
-.map {
-    width: 100%;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 15px;
-    margin-top: 25px;
+.field small{
+ display:block;
+ color:#91a3b8;
+ font-size:11px;
+ margin-bottom:7px;
+ text-transform:uppercase;
 }
 
-.place {
-    padding: 23px;
-    border: 1px solid #b9956b88;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #392b42aa, #171323dd);
-    transition: .3s;
+.field strong{
+ font-size:15px;
 }
 
-.place:hover {
-    transform: scale(1.02);
-    box-shadow: 0 0 25px #cda46f44;
+.red{color:#ff5555}
+
+.article{
+ margin-top:25px;
+ background:#352a2b;
+ border-left:4px solid #e14b4b;
+ padding:20px;
 }
 
-.place button {
-    background: transparent;
-    border: none;
-    color: #f3d5a1;
-    font-size: 23px;
+.article h3{
+ color:#ff6565;
+ margin-bottom:12px;
 }
 
-.place small {
-    display: block;
-    font-size: 16px;
-    color: #cbb9aa;
-    margin-top: 8px;
+.article p{
+ line-height:1.7;
+ color:#e1d5d5;
+ font-size:14px;
 }
 
-.question {
-    font-size: 25px;
-    color: #f3d5a1;
-    margin: 20px 0;
+.description{
+ margin-top:25px;
+ line-height:1.8;
+ color:#c1ccda;
+ font-size:14px;
 }
 
-.answer {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 10px 0;
-    background: #ffffff0a;
-    color: #f9e9d0;
-    border: 1px solid #b9956b66;
-    border-radius: 12px;
-    font-size: 19px;
-    transition: .2s;
+.button{
+ display:block;
+ width:100%;
+ border:0;
+ background:#b52e2e;
+ color:white;
+ padding:16px;
+ border-radius:4px;
+ margin-top:25px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.answer:hover {
-    background: #cda46f33;
+.button:hover{background:#d13c3c}
+
+.notice{
+ background:#29384a;
+ padding:20px;
+ border-radius:5px;
+ margin-top:20px;
+ color:#aebed0;
+ font-size:13px;
+ line-height:1.7;
 }
 
-.artifacts {
-    display: flex;
-    justify-content: center;
-    gap: 22px;
-    flex-wrap: wrap;
-    margin: 25px 0;
+footer{
+ text-align:center;
+ color:#77889c;
+ padding:30px 10px;
+ font-size:12px;
+ border-top:1px solid #28384b;
+ margin-top:40px;
 }
 
-.artifact {
-    font-size: 42px;
-    opacity: .25;
-    filter: grayscale(1);
-    transition: .5s;
+.stamp{
+ text-align:center;
+ border:3px double #d04444;
+ color:#e64b4b;
+ padding:15px;
+ font-size:22px;
+ font-weight:bold;
+ transform:rotate(-3deg);
+ width:fit-content;
+ margin:35px auto;
 }
 
-.artifact.collected {
-    opacity: 1;
-    filter: none;
-    animation: glow 2s infinite;
-}
-
-@keyframes glow {
-    50% { filter: drop-shadow(0 0 15px #e7bf85); }
-}
-
-.line {
-    width: 130px;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, #d5ae7a, transparent);
-    margin: 25px auto;
-}
-
-#finalSecret {
-    display: none;
-    animation: appear 2s ease;
-}
-
-input {
-    width: 100%;
-    padding: 15px;
-    background: #ffffff0c;
-    color: white;
-    border: 1px solid #cda46f88;
-    border-radius: 12px;
-    font-size: 19px;
-    text-align: center;
-    outline: none;
-    margin: 15px 0;
-}
-
-#music {
-    position: fixed;
-    z-index: 5;
-    right: 15px;
-    top: 15px;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: #30233c;
-    color: #f3d5a1;
-    border: 1px solid #cda46f;
-    font-size: 20px;
-}
-
-footer {
-    position: relative;
-    z-index: 1;
-    padding: 20px;
-    color: #8e7b83;
-    font-size: 14px;
-}
-
-@media (min-width: 650px) {
-    .map {
-        grid-template-columns: repeat(3, 1fr);
-    }
+@media(max-width:650px){
+ .person{grid-template-columns:1fr}
+ .photo{height:250px}
+ .info{grid-template-columns:1fr 1fr}
+ .card-header{align-items:flex-start;flex-direction:column}
+ .name{font-size:23px}
+ h1{font-size:24px}
 }
 </style>
 </head>
 
 <body>
 
-<div id="stars"></div>
-<button id="music" onclick="toggleMusic()">♫</button>
+<header>
+ <div class="container top">
+  <div class="logo">⚖</div>
+  <div class="brand">
+   <h2>ЄДИНИЙ РЕЄСТР РОЗШУКУ</h2>
+   <p>АРХІВ ВИГАДАНИХ СПРАВ • ГУМОРИСТИЧНА ВЕРСІЯ</p>
+  </div>
+ </div>
+</header>
 
-<div class="container">
-
-<!-- ПРОЛОГ -->
-<section class="screen active" id="intro">
-    <div class="ornament">✦ ✧ ✦</div>
-    <p class="script">Однажды, в мире, где звёзды умеют хранить секреты...</p>
-    <h1>KATERINA</h1>
-    <h2>Между небом и сердцем</h2>
-    <div class="big-icon">🌙</div>
-    <p>
-        Существует одна маленькая история.<br>
-        Она начинается с простого любопытства,<br>
-        а заканчивается там, где начинается магия.
-    </p>
-    <p class="gold">И сегодня главная героиня этой истории — ты.</p>
-    <button class="btn" onclick="go('invitation')">Открыть историю ✨</button>
-</section>
-
-<!-- ПРИГЛАШЕНИЕ -->
-<section class="screen" id="invitation">
-    <div class="big-icon">🕯️</div>
-    <h2>Добро пожаловать, Екатерина</h2>
-    <div class="card">
-        <p>
-            Давным-давно существовало королевство,
-            в котором исчезли три волшебных артефакта.
-        </p>
-        <p>
-            Без них звёзды перестали исполнять желания,
-            цветы забыли, как распускаться,
-            а луна спрятала свой самый красивый свет.
-        </p>
-        <p class="gold">
-            Только человек с добрым сердцем
-            сможет вернуть магию этому миру.
-        </p>
-    </div>
-    <p class="script">Готова отправиться в путешествие?</p>
-    <button class="btn" onclick="go('map')">Начать приключение</button>
-</section>
-
-<!-- КАРТА -->
-<section class="screen" id="map">
-    <h2>Карта волшебного королевства</h2>
-    <p>Перед тобой три места. В каждом спрятана часть древней тайны.</p>
-
-    <div class="artifacts">
-        <span class="artifact" id="a1">🌹</span>
-        <span class="artifact" id="a2">💎</span>
-        <span class="artifact" id="a3">⭐</span>
-    </div>
-
-    <div class="map">
-        <div class="place">
-            <div class="big-icon">🌹</div>
-            <button onclick="go('garden')">Сад воспоминаний</button>
-            <small>Здесь живёт первая загадка</small>
-        </div>
-
-        <div class="place">
-            <div class="big-icon">🏰</div>
-            <button onclick="go('castle')">Замок мечтаний</button>
-            <small>За стенами скрывается кристалл</small>
-        </div>
-
-        <div class="place">
-            <div class="big-icon">🌌</div>
-            <button onclick="go('lake')">Звёздное озеро</button>
-            <small>Последний артефакт ждёт тебя</small>
-        </div>
-    </div>
-
-    <p id="progress" class="gold">Собрано артефактов: 0 из 3</p>
-    <button class="btn" onclick="checkArtifacts()">К последней двери 🔐</button>
-</section>
-
-<!-- САД -->
-<section class="screen" id="garden">
-    <div class="big-icon">🌹</div>
-    <h2>Сад воспоминаний</h2>
-    <div class="card">
-        <p class="script">Голос старого садовника...</p>
-        <p>
-            «Я могу быть маленьким или огромным.
-            Меня нельзя купить, но можно подарить.
-            Иногда я живу всего секунду,
-            а иногда остаюсь в памяти на всю жизнь.
-            Что я?»
-        </p>
-    </div>
-
-    <div class="question">Выбери правильный ответ:</div>
-    <button class="answer" onclick="wrong(this)">Деньги</button>
-    <button class="answer" onclick="correct('garden')">Мгновение</button>
-    <button class="answer" onclick="wrong(this)">Ветер</button>
-    <button class="answer" onclick="wrong(this)">Золото</button>
-
-    <button class="btn" onclick="go('map')">Вернуться на карту</button>
-</section>
-
-<!-- ЗАМОК -->
-<section class="screen" id="castle">
-    <div class="big-icon">🏰</div>
-    <h2>Замок мечтаний</h2>
-    <div class="card">
-        <p class="script">На воротах написано...</p>
-        <p>
-            «Чем больше ты отдаёшь,
-            тем больше этого становится вокруг.
-            Оно не имеет веса,
-            но может согреть даже самое холодное сердце.
-            Что это?»
-        </p>
-    </div>
-
-    <div class="question">Что скрывается за загадкой?</div>
-    <button class="answer" onclick="wrong(this)">Золото</button>
-    <button class="answer" onclick="wrong(this)">Время</button>
-    <button class="answer" onclick="correct('castle')">Доброта</button>
-    <button class="answer" onclick="wrong(this)">Серебро</button>
-
-    <button class="btn" onclick="go('map')">Вернуться на карту</button>
-</section>
-
-<!-- ОЗЕРО -->
-<section class="screen" id="lake">
-    <div class="big-icon">🌌</div>
-    <h2>Звёздное озеро</h2>
-    <div class="card">
-        <p class="script">Луна задаёт последний вопрос...</p>
-        <p>
-            «Его нельзя увидеть глазами,
-            но можно почувствовать.
-            Оно заставляет улыбаться без причины,
-            ждать встречи и верить в прекрасное.
-            Что это?»
-        </p>
-    </div>
-
-    <div class="question">Последняя загадка:</div>
-    <button class="answer" onclick="wrong(this)">Сон</button>
-    <button class="answer" onclick="correct('lake')">Чувство</button>
-    <button class="answer" onclick="wrong(this)">Секрет</button>
-    <button class="answer" onclick="wrong(this)">Случайность</button>
-
-    <button class="btn" onclick="go('map')">Вернуться на карту</button>
-</section>
-
-<!-- ПОСЛЕДНЯЯ ДВЕРЬ -->
-<section class="screen" id="door">
-    <div class="big-icon">🚪</div>
-    <h2>Последняя дверь</h2>
-    <p>
-        Ты собрала все три артефакта.
-        Но древняя дверь откроется только тому,
-        кто сможет ответить на последний вопрос.
-    </p>
-
-    <div class="card">
-        <p class="gold">Что делает обычный момент особенным?</p>
-        <p>
-            Не место, не время и даже не дорогие подарки.
-            Иногда достаточно одного человека,
-            одной улыбки или искреннего слова.
-        </p>
-        <p class="script">Как думаешь, что это?</p>
-    </div>
-
-    <button class="answer" onclick="openFinal()">Искренность и внимание ❤️</button>
-    <button class="answer" onclick="openFinal()">Тёплые эмоции ✨</button>
-    <button class="answer" onclick="openFinal()">Всё вместе 🌹</button>
-</section>
-
-<!-- ФИНАЛ -->
-<section class="screen" id="ending">
-    <div class="big-icon">✨</div>
-    <h1>Ты открыла дверь</h1>
-    <p class="script">И за ней оказалось кое-что особенное...</p>
-
-    <div class="card">
-        <p>
-            Знаешь, Екатерина...
-        </p>
-        <p>
-            Не все истории должны заканчиваться громкими словами.
-            Иногда достаточно маленького поступка,
-            чтобы подарить человеку улыбку.
-        </p>
-        <p>
-            Эта история была создана не для того,
-            чтобы что-то от тебя требовать.
-            А просто для того, чтобы на несколько минут
-            сделать твой день чуточку волшебнее.
-        </p>
-        <p class="gold script">
-            Ведь каждый человек заслуживает немного сказки.
-        </p>
-    </div>
-
-    <button class="btn" onclick="showSecret()">Узнать последний секрет 🌹</button>
-
-    <div id="finalSecret">
-        <div class="line"></div>
-        <div style="font-size:55px">🌹</div>
-        <h2>А вдруг...</h2>
-        <p>
-            эта сказка станет началом чего-то
-            по-настоящему прекрасного?
-        </p>
-        <p class="gold">
-            Я не знаю, что приготовило нам будущее,
-            но искренне желаю тебе побольше
-            счастливых моментов, улыбок и исполнения мечтаний.
-        </p>
-        <p>
-            Спасибо, что уделила время этой маленькой истории.
-            Надеюсь, она подарила тебе немного тепла.
-        </p>
-        <div class="line"></div>
-        <p class="gold" style="font-size:20px">
-            С уважением и самыми добрыми пожеланиями,
-        </p>
-        <h2 style="color:#f2d5a0">Саша ❤️</h2>
-    </div>
-</section>
-
+<div class="warning">
+ ⚠ ЖАРТ • НЕОФІЦІЙНИЙ ВИГАДАНИЙ РЕЄСТР ⚠
 </div>
 
+<main class="container">
+
+ <section class="hero">
+  <div class="breadcrumb">
+   Головна / Архів справ / Особливо курйозні випадки
+  </div>
+
+  <h1>Розшук особи</h1>
+  <p class="subtitle">
+   Інформаційна картка вигаданої гумористичної справи
+  </p>
+ </section>
+
+ <div class="card">
+
+  <div class="card-header">
+   <h2>ОСОБОВА СПРАВА № 000-152-П</h2>
+   <div class="status">РОЗШУКУЄТЬСЯ</div>
+  </div>
+
+  <div class="content">
+
+   <div class="person">
+
+    <div class="photo">
+     <div>
+      <span class="emoji">🕵️</span>
+      <strong>ФОТО ПІДОЗРЮВАНОГО</strong>
+      <p style="margin-top:10px">
+       Фоторобот відсутній.<br>
+       Художній образ персонажа.
+      </p>
+     </div>
+    </div>
+
+    <div>
+     <div class="name">
+      ШПАТЕЛЬ ВАЛЕНТИН
+      ПЕНОПЛАСТОВИЧ
+     </div>
+
+     <div class="info">
+
+      <div class="field">
+       <small>Статус</small>
+       <strong class="red">Умовний розшук</strong>
+      </div>
+
+      <div class="field">
+       <small>Категорія</small>
+       <strong>Особливо курйозна</strong>
+      </div>
+
+      <div class="field">
+       <small>Прізвисько</small>
+       <strong>Шпатель</strong>
+      </div>
+
+      <div class="field">
+       <small>Справа</small>
+       <strong>№ 000-152-П</strong>
+      </div>
+
+      <div class="field">
+       <small>Рівень абсурду</small>
+       <strong class="red">КРИТИЧНИЙ</strong>
+      </div>
+
+      <div class="field">
+       <small>Місце подій</small>
+       <strong>Невстановлене</strong>
+      </div>
+
+     </div>
+
+     <div class="article">
+      <h3>ІНКРИМІНОВАНА СТАТТЯ</h3>
+      <p>
+       <strong>Стаття 152, частина 3</strong>
+      </p>
+      <p>
+       За сюжетом цієї вигаданої справи —
+       абсурдний епізод із представниками
+       великої рогатої худоби.
+      </p>
+      <p style="margin-top:10px;color:#ff7777">
+       Юридичні посилання та обставини справи
+       вигадані й не відповідають реальному провадженню.
+      </p>
+     </div>
+
+    </div>
+   </div>
+
+   <div class="description">
+    <h3 style="color:#d2b56d;margin-bottom:10px">
+     ОБСТАВИНИ ВИГАДАНОЇ СПРАВИ
+    </h3>
+
+    Персонаж Шпатель Валентин Пенопластович
+    фігурує в одному з найбільш абсурдних
+    епізодів місцевого гумористичного архіву.
+
+    Справу передано до відділу надзвичайно
+    дивних обставин. Усі матеріали,
+    свідчення та обвинувачення є вигаданими.
+   </div>
+
+   <div class="stamp">
+    ВИГАДАНА СПРАВА
+   </div>
+
+   <button class="button" onclick="showDetails()">
+    ПЕРЕГЛЯНУТИ ДЕТАЛІ СПРАВИ
+   </button>
+
+   <div id="details" class="notice" style="display:none">
+    <h3 style="color:#e1b96a;margin-bottom:12px">
+     ДОДАТКОВА ІНФОРМАЦІЯ
+    </h3>
+
+    <p><strong>Операція:</strong> «ПЕНОПЛАСТ»</p>
+    <p><strong>Слідчий:</strong> Капітан Абсурд</p>
+    <p><strong>Свідки:</strong> Корова Муся та бик Борис</p>
+    <p><strong>Речові докази:</strong> Один шпатель, три відра та незрозуміла ситуація.</p>
+    <p><strong>Статус:</strong> Справу направлено до архіву анекдотів.</p>
+    <p style="margin-top:15px;color:#ff7777;font-weight:bold">
+     ЖОДНОГО РЕАЛЬНОГО РОЗШУКУ НЕ ІСНУЄ.
+    </p>
+   </div>
+
+  </div>
+ </div>
+
+ <div class="notice" style="text-align:center">
+  <strong style="color:#e0bd70">УВАГА!</strong><br>
+  Цей сайт створений виключно для гумору.
+  Не є ресурсом Національної поліції України,
+  не містить реальних персональних даних
+  та не підтверджує наявність кримінального провадження.
+ </div>
+
+</main>
+
 <footer>
-    Маленькая история, созданная с добрыми намерениями ✨
+ <p>ВИГАДАНИЙ РЕЄСТР • 2026</p>
+ <p style="margin-top:8px">
+  Усі збіги з реальними людьми та подіями випадкові.
+ </p>
 </footer>
 
 <script>
-// ЗВЁЗДНОЕ НЕБО
-const stars = document.getElementById('stars');
+function showDetails(){
+ const box=document.getElementById('details');
 
-for (let i = 0; i < 110; i++) {
-    const star = document.createElement('div');
-    star.className = 'star';
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
-    star.style.animationDelay = Math.random() * 4 + 's';
-    star.style.animationDuration = (2 + Math.random() * 4) + 's';
-    stars.appendChild(star);
-}
-
-// ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
-function go(id) {
-    document.querySelectorAll('.screen').forEach(screen => {
-        screen.classList.remove('active');
-    });
-
-    document.getElementById(id).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// АРТЕФАКТЫ
-let collected = {
-    garden: false,
-    castle: false,
-    lake: false
-};
-
-function correct(place) {
-    if (collected[place]) {
-        alert('Ты уже нашла этот артефакт! ✨');
-        return;
-    }
-
-    collected[place] = true;
-
-    if (place === 'garden') {
-        document.getElementById('a1').classList.add('collected');
-        alert('Правильно! Ты нашла волшебную розу 🌹');
-    }
-
-    if (place === 'castle') {
-        document.getElementById('a2').classList.add('collected');
-        alert('Верно! Кристалл доброты теперь твой 💎');
-    }
-
-    if (place === 'lake') {
-        document.getElementById('a3').classList.add('collected');
-        alert('Прекрасно! Ты поймала звезду ⭐');
-    }
-
-    updateProgress();
-    go('map');
-}
-
-function wrong(button) {
-    button.style.background = '#9c405044';
-    button.innerText = 'Попробуй ещё раз ✨';
-
-    setTimeout(() => {
-        button.style.background = '';
-    }, 900);
-}
-
-function updateProgress() {
-    const count = Object.values(collected).filter(Boolean).length;
-    document.getElementById('progress').innerText =
-        'Собрано артефактов: ' + count + ' из 3';
-}
-
-function checkArtifacts() {
-    const count = Object.values(collected).filter(Boolean).length;
-
-    if (count < 3) {
-        alert('Кажется, ещё не все артефакты найдены. Исследуй карту! 🌙');
-        return;
-    }
-
-    go('door');
-}
-
-function openFinal() {
-    go('ending');
-}
-
-// ПОСЛЕДНИЙ СЕКРЕТ
-function showSecret() {
-    const secret = document.getElementById('finalSecret');
-    secret.style.display = 'block';
-
-    secret.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-    });
-
-    createHearts();
-}
-
-// ПАДАЮЩИЕ СЕРДЕЧКИ
-function createHearts() {
-    for (let i = 0; i < 25; i++) {
-        const heart = document.createElement('div');
-        heart.innerHTML = Math.random() > .5 ? '❤️' : '✨';
-
-        heart.style.position = 'fixed';
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.top = '-30px';
-        heart.style.fontSize = (15 + Math.random() * 20) + 'px';
-        heart.style.zIndex = '10';
-        heart.style.pointerEvents = 'none';
-
-        document.body.appendChild(heart);
-
-        const duration = 3000 + Math.random() * 3000;
-
-        heart.animate([
-            { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
-            { transform: 'translateY(110vh) rotate(360deg)', opacity: 0 }
-        ], {
-            duration: duration,
-            easing: 'linear'
-        });
-
-        setTimeout(() => heart.remove(), duration);
-    }
-}
-
-// НЕЖНАЯ ФОНОВАЯ МУЗЫКА
-let audioContext;
-let musicTimer;
-let musicPlaying = false;
-
-function toggleMusic() {
-    const button = document.getElementById('music');
-
-    if (!audioContext) {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-
-        if (!AudioContext) {
-            alert('К сожалению, этот браузер не поддерживает фоновую мелодию.');
-            return;
-        }
-
-        audioContext = new AudioContext();
-    }
-
-    if (musicPlaying) {
-        clearInterval(musicTimer);
-        musicPlaying = false;
-        button.innerText = '♫';
-        return;
-    }
-
-    audioContext.resume();
-    musicPlaying = true;
-    button.innerText = '♪';
-
-    const notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 392.00];
-    let index = 0;
-
-    function playNote() {
-        if (!musicPlaying) return;
-
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.type = 'sine';
-        oscillator.frequency.value = notes[index % notes.length];
-
-        gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.055, audioContext.currentTime + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + 1.1);
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        oscillator.start();
-        oscillator.stop(audioContext.currentTime + 1.15);
-
-        index++;
-    }
-
-    playNote();
-    musicTimer = setInterval(playNote, 700);
+ if(box.style.display==='none'){
+  box.style.display='block';
+  box.scrollIntoView({behavior:'smooth',block:'center'});
+ }else{
+  box.style.display='none';
+ }
 }
 </script>
 
 </body>
 </html>
+```
